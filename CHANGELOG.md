@@ -2,6 +2,23 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.11.30
+
+### What Changed
+- **`kiro-atelier-wallpapers` always ships with the ohmychadwm edition.** Before, it was only a TIER 3 package, so
+  in the ISO builder (kib) you could untick it on the Packages screen and build an ohmychadwm ISO without its
+  wallpapers. Now ticking ohmychadwm brings the paintings along. The builder hides the row and lists it under
+  "Ships with your editions". The default ISO is unchanged because the package already shipped there.
+
+### Technical Details
+- Added `#kiro-atelier-wallpapers` to `### >>> EDITION-BLOCK ohmychadwm >>>`. `apply_editions` uncomments it, and
+  kib's `read_edition_fixed` / `always_shipped` treat it as edition-fixed. The TIER 3 line stays, so XFCE-only
+  builds can still leave it out. Listing a package in both the base list and an edition block is an existing
+  pattern (alacritty, dmenu, feh).
+
+### Files Modified
+- `archiso/packages.x86_64`
+
 ## 2026.11.27 — v26.12.01 release candidate built and tested
 
 ### What Changed

@@ -667,6 +667,8 @@ sddm-git
 #xclip
 #xorg-xsetroot
 #kiro-xfce
+## Kiro Atelier paintings always ship with ohmychadwm (its wallpapers), even if unticked in TIER 3
+#kiro-atelier-wallpapers
 ## thumbnails for Thunar — keep together
 #tumbler
 #ffmpegthumbnailer

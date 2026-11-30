@@ -15,16 +15,27 @@
   and kiro-system-files 26.11-23 (kiro-audit skips the libgepub check without tumbler). Installed on bare metal
   (metal-B): kiro-audit 138 / 0 / 0. The build time is in `BUILD_TIMES.md`; the test goes in the side-edition log,
   not `DISTRO_TESTING.md`, which stays for the official Kiro ISO.
+- **Black login screen on the NVIDIA boot entries fixed in the live session.** SDDM could start Xorg before
+  nvidia_drm (the NVIDIA screen device) existed; Xorg then ran on simpledrm and crashed ("Failed to read display
+  number from pipe"; riker, RTX 2060, 2026-11-30). The live login screen now waits for nvidia_drm, at most 60 s,
+  and only on the NVIDIA entries.
 
 ### Technical Details
 - Added `#kiro-atelier-wallpapers` to `### >>> EDITION-BLOCK ohmychadwm >>>`. `apply_editions` uncomments it, and
   kib's `read_edition_fixed` / `always_shipped` treat it as edition-fixed. The TIER 3 line stays, so XFCE-only
   builds can still leave it out. Listing a package in both the base list and an edition block is an existing
   pattern (alacritty, dmenu, feh).
+- Live-only airootfs files from kiro-iso-next c8ebbab (proven on riker: two live boots with line 2, Xorg on nvidia,
+  0 pipe errors): `etc/udev/rules.d/71-kiro-live-nvidia-drm.rules`, `etc/systemd/system/kiro-live-nvidia-drm.target`
+  (`ConditionKernelCommandLine=|driver=nonfree` / `|driver=nonfreechwd`, `JobTimeoutSec=60s`) and
+  `etc/systemd/system/display-manager.service.d/10-kiro-live-nvidia.conf`. kiro_final removes them from installs;
+  installs get `kiro-hwd drm-wait` (kiro-hwd 887fa6f). No early KMS.
 
 ### Files Modified
 - `archiso/packages.x86_64`
 - `BUILD_TIMES.md`
+- `archiso/airootfs/etc/udev/rules.d/71-kiro-live-nvidia-drm.rules`, `archiso/airootfs/etc/systemd/system/kiro-live-nvidia-drm.target`,
+  `archiso/airootfs/etc/systemd/system/display-manager.service.d/10-kiro-live-nvidia.conf` (new)
 
 ## 2026.11.27 — v26.12.01 release candidate built and tested
 

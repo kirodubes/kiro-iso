@@ -1,0 +1,9 @@
+# Live-only (kiro_final removes it from installs). Waits for the NVIDIA DRM driver before the login screen, only on
+# the NVIDIA boot entries; on the open-driver entries the condition fails and the target is skipped at once.
+[Unit]
+Description=Wait for the NVIDIA DRM driver before the login screen (live ISO)
+ConditionKernelCommandLine=|driver=nonfree
+ConditionKernelCommandLine=|driver=nonfreechwd
+Wants=sys-module-nvidia_drm.device
+After=sys-module-nvidia_drm.device
+JobTimeoutSec=60s

@@ -1,0 +1,6 @@
+# Live-only (kiro_final removes it from installs; kiro-hwd drm-wait writes the installed system's own rule).
+# Turns the loaded nvidia_drm module into the systemd device sys-module-nvidia_drm.device, which
+# kiro-live-nvidia-drm.target waits for, so SDDM starts only after the NVIDIA DRM device exists. Without it Xorg
+# started on simpledrm (card0) while nvidia_drm (card1) was still loading and crashed: "Failed to read display number
+# from pipe", riker 2026-11-30 (kiro-iso-next v26.11.30, driver=nonfree, X at 12.05 s, nvidia card1 after that).
+ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia_drm", TAG+="systemd"

@@ -13,7 +13,8 @@
   edition (no XFCE), so users who want just the tiling window manager get a lean image with the Kiro Atelier
   paintings included. It carries kiro-calamares-config 26.11-16 (bolder "Encrypt system" checkbox, kiro-hwd guard)
   and kiro-system-files 26.11-23 (kiro-audit skips the libgepub check without tumbler). Installed on bare metal
-  (metal-B): kiro-audit 138 / 0 / 0. Recorded in `BUILD_TIMES.md` and `DISTRO_TESTING.md`.
+  (metal-B): kiro-audit 138 / 0 / 0. The build time is in `BUILD_TIMES.md`; the test goes in the side-edition log,
+  not `DISTRO_TESTING.md`, which stays for the official Kiro ISO.
 
 ### Technical Details
 - Added `#kiro-atelier-wallpapers` to `### >>> EDITION-BLOCK ohmychadwm >>>`. `apply_editions` uncomments it, and
@@ -23,7 +24,7 @@
 
 ### Files Modified
 - `archiso/packages.x86_64`
-- `BUILD_TIMES.md`, `DISTRO_TESTING.md`
+- `BUILD_TIMES.md`
 
 ## 2026.11.27 — v26.12.01 release candidate built and tested
 

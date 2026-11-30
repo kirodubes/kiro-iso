@@ -6,6 +6,26 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-11-30 (build 08:42) — v26.11.30 **ohmychadwm-only side edition** (KIB), **`linux` + `linux-lts`**, bare metal **UEFI / systemd-boot** (metal-B, Intel HD 630): **kiro-audit 138 / 0 / 0**
+
+Built with the Kiro ISO Builder (KIB 26.11-08) on the maintainer host: `editions="ohmychadwm"`, default session
+ohmychadwm, NVIDIA open, full TIER 3 except `python-pywal`; 6 833 799 168 bytes, sha256 `61bc5dd4…8ea62`.
+
+| Target (metal-B) | FS / encryption | Bootloader | Result |
+|------------------|-----------------|------------|--------|
+| Kiro ohmychadwm only (X11), English, **cable** | erase disk, **ext4** (`noatime`), unencrypted, **no swap** (zram 8 G only) | UEFI / systemd-boot 262.2 (default) | Clean install; **kiro-audit 138 PASS / 0 WARN / 0 FAIL**, zero failed units, boot 21.0 s (2.7 s userspace) |
+
+- **Edition content:** `/usr/share/xsessions` holds only `ohmychadwm.desktop` (no XFCE, so no SDDM session picker
+  — correct with one session); `kiro-atelier-wallpapers` 26.11-03 installed (now edition-fixed, a072539).
+- **Since the last logged test (v26.12.01, 11-27):** covers the kiro-atelier-wallpapers edition change, the
+  bolder "Encrypt system" checkbox and the kiro-hwd guard in `kiro_final` (kiro-calamares-config 26.11-16), and
+  the kiro-audit tumbler-skip fix (kiro-system-files 26.11-23).
+- **Installed state:** `kiro-calamares-config` removed, `kiro-hwd` present (Intel-only box, no NVIDIA packages
+  installed), keymap `be-latin1` / X11 `be`, `LANG=en_US.UTF-8`. Kernels `linux` 7.3.6 (default) + `linux-lts` 6.18.65.
+- Journal: only known lines (BIOS SGX/TDX notices, `gkr-pam`).
+
+---
+
 ## 2026-11-27 (build 05:54) — v26.12.01, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (MSI, Intel UHD 630 + GTX 1050 Ti Mobile): **release round 3 — Wi-Fi, boot line 3 (kiro-hwd), Dutch, btrfs, small swap**, **kiro-audit 140 / 0 / 0** — round complete
 
 Choices in order: Wi-Fi from the live tray; boot line 3 (`driver=nonfreechwd`); no Calamares Tweak Tool; Welcome page

@@ -9,6 +9,11 @@
   in the ISO builder (kib) you could untick it on the Packages screen and build an ohmychadwm ISO without its
   wallpapers. Now ticking ohmychadwm brings the paintings along. The builder hides the row and lists it under
   "Ships with your editions". The default ISO is unchanged because the package already shipped there.
+- **v26.11.30 ohmychadwm-only side-edition ISO built and tested.** KIB built it at 08:42 with only the ohmychadwm
+  edition (no XFCE), so users who want just the tiling window manager get a lean image with the Kiro Atelier
+  paintings included. It carries kiro-calamares-config 26.11-16 (bolder "Encrypt system" checkbox, kiro-hwd guard)
+  and kiro-system-files 26.11-23 (kiro-audit skips the libgepub check without tumbler). Installed on bare metal
+  (metal-B): kiro-audit 138 / 0 / 0. Recorded in `BUILD_TIMES.md` and `DISTRO_TESTING.md`.
 
 ### Technical Details
 - Added `#kiro-atelier-wallpapers` to `### >>> EDITION-BLOCK ohmychadwm >>>`. `apply_editions` uncomments it, and
@@ -18,6 +23,7 @@
 
 ### Files Modified
 - `archiso/packages.x86_64`
+- `BUILD_TIMES.md`, `DISTRO_TESTING.md`
 
 ## 2026.11.27 — v26.12.01 release candidate built and tested
 

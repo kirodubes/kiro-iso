@@ -1,8 +1,14 @@
 # Kiro ISO — releases, what changed and why
 
-Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v26.12.01** is the current release (there is no August build — July and August are the holiday period).
+Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v26.12.02** is the current release (there is no August build — July and August are the holiday period).
 
-## v26.12.01 — December 1 (current)
+## v26.12.02 — December 1 (current)
+**Why a new ISO:** a respin of v26.12.01 so the NVIDIA fix is in the download. On NVIDIA cards the login screen now waits for the driver, on the live ISO and after install, instead of sometimes coming up black.
+- **Everything from v26.12.01** below: 13 languages, the CachyOS kernel with LTS as backup, kiro-hwd, Surfn Kiro icons and a signed ISO.
+- **Fresher tools:** the latest Arch Linux Tweak Tool, Ohmychadwm and its Tweak Tool, and Kiro's XFCE settings.
+- **Up to date:** linux-lts 6.18.66 and the latest Arch packages.
+
+## v26.12.01 — December 1
 **Why a new ISO:** Kiro speaks your language: the installer slideshow, login screen, tools and scripts now come in 13 languages. This release also brings back the CachyOS kernel, with LTS as the backup, plus Kiro's own NVIDIA driver picker, Surfn Kiro as the new default icon theme, and a signed ISO.
 - **Kiro in 13 languages:** Dutch, German, Spanish, French, Brazilian Portuguese, Russian, Hungarian, Italian, Turkish, Polish, Japanese, Simplified Chinese and Romanian. Every Kiro tool follows your system language and has a language dropdown at the top right: the **Arch Linux Tweak Tool**, the **Ohmychadwm**, **Fish**, **Fastfetch** and **Alacritty Tweak Tools**, **ArchLinux Logout** and **BetterLockScreen**, the **Kiro ISO Builder** and the **Calamares Tweak Tool**. The install slideshow, every word on the login screen, the power menu, Dolphin's right-click entries, the Kiro menu entries and the `kiro-*` system scripts are translated too, and Kiro News shows its items in your language.
 - **A look before every AUR build:** paru and yay now run Kiro's AUR check (`kiro-aur-check`, with CachyOS's `cachyos-pi-scan` scanner) before they build an AUR package. It shows the lines in the PKGBUILD worth a second look (download-and-run, reading `~/.ssh`, unverified sources) and asks before it builds a dangerous one. When you update an AUR package, it also shows what changed in the PKGBUILD since the version you have. It is a reading aid, not a guarantee. It is on by default on new installs, and the Arch Linux Tweak Tool's Pacman page has the switch to turn it on or off. On an existing install it stays off until you switch it on; paru and yay tell you once that it exists.

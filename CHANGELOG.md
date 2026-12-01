@@ -5,13 +5,23 @@
 ## 2026.12.01
 
 ### What Changed
+- **v26.12.02 — a respin of the December ISO so the NVIDIA login fix reaches everyone.** The published v26.12.01 is
+  the 2026-11-27 05:54 build, with kiro-hwd 26.11-04 and kiro-calamares-config 26.11-14: on the NVIDIA boot entries
+  SDDM can still start Xorg before the NVIDIA driver is ready, which gives a black login screen in the live session
+  and on installs. v26.12.02 (build 2026-12-01 09:03, `version_override=v26.12.02` in `build.conf`) ships
+  **kiro-hwd 26.11-07** and **kiro-calamares-config 26.11-17**, so the live session and the installed system both
+  wait for nvidia_drm. It also picks up **archlinux-tweak-tool 26.11-52**, **kiro-xfce 26.11-08**, **ohmychadwm
+  26.11-29** / **ohmychadwm-tweak-tool 26.11-30**, **kiro-news 26.11-19**, **kiro-system-files 26.11-23**,
+  **linux-lts 6.18.66** and the routine Arch updates. No source change since the 21:34 build. Installed on bare metal
+  (metal-B, Intel HD 630): kiro-audit 139 / 0 / 0.
 - **v26.12.01 (build 2026-11-30 21:34) tested for release** on riker: NVIDIA boot line 2, live and installed, the
   login screen waits for the NVIDIA driver; kiro-audit 139 / 0 / 0. No rebuild needed: the ISO postdates the last
   code change and carries the newest Kiro packages (kiro-hwd 26.11-07, kiro-calamares-config 26.11-17) and current
   microcode.
 
 ### Files Modified
-- `DISTRO_TESTING.md`, `BUILD_TIMES.md` (21:34 build time), `CHANGELOG.md`
+- `DISTRO_TESTING.md`, `BUILD_TIMES.md` (21:34 and 09:03 build times), `CHANGELOG.md`
+- `archiso/airootfs/etc/dev-rel`, `archiso/profiledef.sh`, `build-scripts/build-the-iso.sh` (version v26.12.02)
 
 ## 2026.11.30
 

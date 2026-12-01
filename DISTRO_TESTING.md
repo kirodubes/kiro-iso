@@ -6,6 +6,21 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-01 (build 09:03) — v26.12.02, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (metal-B, i7-7700K, Intel HD 630): **release respin check**, **kiro-audit 139 / 0 / 0**
+
+| Edition / boot | Install choices | Boot | Result |
+|---|---|---|---|
+| Kiro default (XFCE, X11), English, online | GPT, ext4 (`noatime`), unencrypted, zram swap (8 G) | UEFI / systemd-boot (default) | Clean install; **kiro-audit 139 PASS / 0 WARN / 0 FAIL**, zero failed units, boot 21.2 s (2.75 s userspace) |
+
+- **Installed system checked:** `ISO_RELEASE=v26.12.02`, `ISO_BUILD` Tue 1 Dec 08:52, kernel 7.3.6-3-cachyos,
+  kiro-hwd 26.11-07, kiro-system-files 26.11-23, kiro-calamares-config removed by kiro_final; keymap `be-latin1` / X11
+  `be`; sddm → Xorg → xfce4-session.
+- Journal errors: only the known BIOS SGX/TDX notices and `gkr-pam: unable to locate daemon control file`.
+- No code changed since the 21:34 build that riker tested on NVIDIA line 2; v26.12.02 carries the same kiro-hwd and
+  kiro-calamares-config, so that NVIDIA result carries over. This entry covers the respin itself on Intel graphics.
+
+---
+
 ## 2026-12-01 (build 2026-11-30 21:34) — v26.12.01, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (riker, i7-7700K, RTX 2060 with all three screens on it): **release check — NVIDIA boot line 2, live + installed login wait**, **kiro-audit 139 / 0 / 0**
 
 | Edition / boot | Install choices | Boot | Result |

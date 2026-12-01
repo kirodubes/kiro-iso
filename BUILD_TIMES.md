@@ -10,6 +10,7 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | Version    | Kernel(s)                  | Squashfs       | Duration | ISO size | Notes                                    |
 |------------------|------------|----------------------------|----------------|----------|----------|------------------------------------------|
+| 2026-11-30 21:34 | v26.12.01 | linux-cachyos linux-lts | zstd L6 -b 1M | 9m6s | 6.4G | |
 | 2026-11-30 08:43 | v26.11.30 | linux linux-lts | zstd L6 -b 1M | 7m34s | 6.4G | KIB 26.11-08 on the maintainer host, **ohmychadwm only** (default session ohmychadwm), NVIDIA open, 1 optional package excluded (`python-pywal`), full TIER 3 otherwise; 6 833 799 168 bytes; installed on bare metal (metal-B) for the side-edition test, kiro-audit 138 / 0 / 0 |
 | 2026-11-30 07:28 | v26.11.30 | linux linux-lts | zstd L6 -b 1M | 10m26s | 6.9G | KIB 26.11-08 on the maintainer host, **Plasma only** (default session plasma), NVIDIA open, 1 optional package excluded (`python-pywal`), Plasma extras added (11 `kiro-plasma-*` + 6 `surfn-plasma-*`); 7 383 699 456 bytes; installed on bare metal for the side-edition test |
 | 2026-11-30 06:30 | v26.11.30 | linux linux-lts | zstd L6 -b 1M | 7m11s | 4.3G | KIB 26.11-08 on the maintainer host, **ohmychadwm only** (default session ohmychadwm), NVIDIA open, **144 TIER 3 packages excluded** (test build, not a release figure); 4 636 229 632 bytes; added by hand from KIB's `summary.txt` |

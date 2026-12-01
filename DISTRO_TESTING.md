@@ -6,6 +6,27 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-01 (build 2026-11-30 21:34) — v26.12.01, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (riker, i7-7700K, RTX 2060 with all three screens on it): **release check — NVIDIA boot line 2, live + installed login wait**, **kiro-audit 139 / 0 / 0**
+
+| Edition / boot | Install choices | Boot | Result |
+|---|---|---|---|
+| Kiro default (XFCE, X11), **boot line 2** (`driver=nonfree`), English | erase disk, GPT, ext4 (EFI 2 G + root), unencrypted | UEFI / systemd-boot (default) | Clean install in 3.5 min (43/43 jobs, 0 errors); **kiro-audit 139 PASS / 0 WARN / 0 FAIL**, zero failed units, boot 28.3 s (3.95 s userspace) |
+
+- **ISO checked first:** `ISO_BUILD` Mon 30 Nov 21:25, kiro-hwd 26.11-07, kiro-calamares-config 26.11-17, calamares
+  3.4.2.r20-21, nvidia-open 620.73.04.
+- **Live (line 2):** the three live wait files present; NVRM 11.37 s → `kiro-live-nvidia-drm.target` 12.17 s → sddm →
+  Xorg on NVIDIA; 0 "Failed to read display number from pipe", 0 flip timeouts.
+- **Installer:** Calamares log "chwd: driver=nonfree, keep the baked NVIDIA driver (kiro-hwd drm-wait)"; kiro_final
+  removed the live-only wait files.
+- **Installed:** `71-kiro-hwd-nvidia-drm.rules`, `modules-load.d/kiro-hwd-nvidia.conf`, `kiro-hwd-nvidia-drm.target`,
+  display-manager drop-in, `10-kiro-hwd-kms.conf`, `11-kiro-hwd-flip.conf`, `drm-wait-done`; `MODULES=()`; both
+  initramfs images 18 MB with no nvidia module (`sudo lsinitcpio`: only the two modprobe.d files); NVRM 4.19 s →
+  target 5.07 s → sddm 5.86 s → Xorg on NVIDIA 6.0 s; 0 pipe errors, 0 flip timeouts.
+- Clears the `/kiro-ready` staleness check: the NVIDIA wait commits (kiro-iso 79cba05, kiro-calamares-config cc76804,
+  2026-11-30 19:52/19:53) came after the 2026-11-27 round and are covered by this build and test.
+
+---
+
 ## 2026-11-27 (build 05:54) — v26.12.01, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (MSI, Intel UHD 630 + GTX 1050 Ti Mobile): **release round 3 — Wi-Fi, boot line 3 (kiro-hwd), Dutch, btrfs, small swap**, **kiro-audit 140 / 0 / 0** — round complete
 
 Choices in order: Wi-Fi from the live tray; boot line 3 (`driver=nonfreechwd`); no Calamares Tweak Tool; Welcome page

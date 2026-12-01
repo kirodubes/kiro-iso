@@ -2,6 +2,17 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.01
+
+### What Changed
+- **v26.12.01 (build 2026-11-30 21:34) tested for release** on riker: NVIDIA boot line 2, live and installed, the
+  login screen waits for the NVIDIA driver; kiro-audit 139 / 0 / 0. No rebuild needed: the ISO postdates the last
+  code change and carries the newest Kiro packages (kiro-hwd 26.11-07, kiro-calamares-config 26.11-17) and current
+  microcode.
+
+### Files Modified
+- `DISTRO_TESTING.md`, `BUILD_TIMES.md` (21:34 build time), `CHANGELOG.md`
+
 ## 2026.11.30
 
 ### What Changed

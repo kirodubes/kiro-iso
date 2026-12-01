@@ -6,6 +6,27 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-01 (build 09:03) — v26.12.02, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (riker, i7-7700K, RTX 2060 with all three screens on it): **release respin check — NVIDIA boot line 2, live + installed**, **kiro-audit 138 / 1 / 0**
+
+| Edition / boot | Install choices | Boot | Result |
+|---|---|---|---|
+| Kiro default (XFCE, X11), **boot line 2** (`driver=nonfree`), English | GPT, ext4 (`noatime`), unencrypted, zram swap (8 G) | UEFI / systemd-boot 262.2 (default) | Clean install; **kiro-audit 138 PASS / 1 WARN / 0 FAIL**, zero failed units, boot 28.3 s (3.83 s userspace) |
+
+- **Live (line 2):** login screen came up normally (checked on screen; riker's live line 2 has been fine on every
+  build since the wait files went in).
+- **Installer:** Calamares log "chwd: driver=nonfree, keep the baked NVIDIA driver (kiro-hwd drm-wait)" and wrote the
+  udev rule, modules-load.d file, `kiro-hwd-nvidia-drm.target`, display-manager drop-in and `10-kiro-hwd-kms.conf`;
+  kiro_final removed all three live-only wait files.
+- **Installed:** `MODULES=()`, all four initramfs/UKI initrds 18 MB (no nvidia module), `drm-wait-done` present;
+  Xorg on NVIDIA at 6.0 s (`NVIDIA(0)`), RTX 2060 on nvidia-open 620.73.04; 0 "Failed to read display number from
+  pipe", 0 flip timeouts.
+- **The one WARN is not an ISO issue:** a `pacman -Syyu` after the first boot moved linux-cachyos 7.3.6-3 → 7.3.7-1, so
+  the running kernel had no modules dir until the next reboot.
+- Journal: the known nvidia-open 620 `drm_sysfs.c:498` WARNING (seen before on 6.18 LTS, now on linux-cachyos 7.3.6
+  too; cosmetic), `ucsi_ccg` i2c timeout on the RTX 2060's USB-C controller, USB audio "cannot get freq", gkr-pam.
+
+---
+
 ## 2026-12-01 (build 09:03) — v26.12.02, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (metal-B, i7-7700K, Intel HD 630): **release respin check**, **kiro-audit 139 / 0 / 0**
 
 | Edition / boot | Install choices | Boot | Result |

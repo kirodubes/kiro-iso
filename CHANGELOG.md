@@ -13,7 +13,9 @@
   wait for nvidia_drm. It also picks up **archlinux-tweak-tool 26.11-52**, **kiro-xfce 26.11-08**, **ohmychadwm
   26.11-29** / **ohmychadwm-tweak-tool 26.11-30**, **kiro-news 26.11-19**, **kiro-system-files 26.11-23**,
   **linux-lts 6.18.66** and the routine Arch updates. No source change since the 21:34 build. Installed on bare metal
-  (metal-B, Intel HD 630): kiro-audit 139 / 0 / 0.
+  (metal-B, Intel HD 630): kiro-audit 139 / 0 / 0. Installed on riker (RTX 2060, NVIDIA boot line 2): the login
+  screen waits for nvidia_drm live and installed, Xorg on NVIDIA at 6.0 s, 0 pipe errors; kiro-audit 138 / 1 / 0 (the
+  WARN is a kernel update after first boot, reboot pending).
 - **v26.12.01 (build 2026-11-30 21:34) tested for release** on riker: NVIDIA boot line 2, live and installed, the
   login screen waits for the NVIDIA driver; kiro-audit 139 / 0 / 0. No rebuild needed: the ISO postdates the last
   code change and carries the newest Kiro packages (kiro-hwd 26.11-07, kiro-calamares-config 26.11-17) and current

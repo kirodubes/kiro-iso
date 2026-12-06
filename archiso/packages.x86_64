@@ -648,6 +648,8 @@ sddm-git
 #mozo
 #pluma
 #pluma-plugins
+## group: kiro optional
+#kiro-mate-keybindings
 ### <<< EDITION-BLOCK mate <<<
 ### >>> EDITION-BLOCK ohmychadwm >>>
 #ohmychadwm

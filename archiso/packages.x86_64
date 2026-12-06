@@ -488,6 +488,8 @@ sddm-git
 #snapshot
 #sushi
 #yelp
+## group: kiro optional
+#kiro-gnome-keybindings
 ### <<< EDITION-BLOCK gnome <<<
 ### >>> EDITION-BLOCK hlwm >>>
 #alacritty

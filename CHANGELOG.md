@@ -16,6 +16,7 @@
   the budgie edition block under a new `## group: kiro optional` section, so the kiro-iso-builder lists it as
   "BUDGIE extras (kiro)" next to Budgie's own optional packages. (Earlier today it was an opt-in EXTRA-APP, i.e. off
   by default; that block is gone.)
+- **`kiro-cinnamon-keybindings` ships with Cinnamon by default and can be unticked** ("CINNAMON extras (kiro)").
 - **`kiro-mate-keybindings` ships with MATE by default and can be unticked**: the Kiro keys as MATE custom
   shortcuts, in the mate edition block under `## group: kiro optional` ("MATE extras (kiro)" in the kiro-iso-builder).
 - `check_group_drift()` skips `## group: kiro*` sections: they hold Kiro's own packages, not an Arch group, so the

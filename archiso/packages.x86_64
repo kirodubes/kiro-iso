@@ -387,6 +387,8 @@ sddm-git
 #gnome-system-monitor
 #gnome-terminal
 #nemo-fileroller
+## group: kiro optional
+#kiro-cinnamon-keybindings
 ### <<< EDITION-BLOCK cinnamon <<<
 ### >>> EDITION-BLOCK dusk >>>
 #alacritty

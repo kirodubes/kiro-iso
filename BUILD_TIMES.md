@@ -10,6 +10,7 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | Version    | Kernel(s)                  | Squashfs       | Duration | ISO size | Notes                                    |
 |------------------|------------|----------------------------|----------------|----------|----------|------------------------------------------|
+| 2026-12-03 16:58 | v26.12.03 | linux-cachyos linux-lts | zstd L6 -b 1M | 9m27s | 6.5G | |
 | 2026-12-01 09:03 | v26.12.02 | linux-cachyos linux-lts | zstd L6 -b 1M | 11m0s | 6.4G | |
 | 2026-11-30 21:34 | v26.12.01 | linux-cachyos linux-lts | zstd L6 -b 1M | 9m6s | 6.4G | |
 | 2026-11-30 08:43 | v26.11.30 | linux linux-lts | zstd L6 -b 1M | 7m34s | 6.4G | KIB 26.11-08 on the maintainer host, **ohmychadwm only** (default session ohmychadwm), NVIDIA open, 1 optional package excluded (`python-pywal`), full TIER 3 otherwise; 6 833 799 168 bytes; installed on bare metal (metal-B) for the side-edition test, kiro-audit 138 / 0 / 0 |

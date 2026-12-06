@@ -827,6 +827,9 @@ check_group_drift() {
     local extra group listed online added removed
     extra="$(qpacman -Slq extra | sort -u)"
     while IFS= read -r group; do
+        # "## group: kiro optional" holds Kiro's own packages for an edition (on by default, untickable in the
+        # kiro-iso-builder): not an Arch group, so there is nothing to compare
+        [[ "${group}" == kiro* ]] && continue
         listed="$(awk -v g="${group}" '
             /^###/ { on=0 }
             /^## group: / { on=($3==g); next }

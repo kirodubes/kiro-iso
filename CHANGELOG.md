@@ -11,12 +11,22 @@
 - Every edition block that lists `volctl` (awesome, bspwm, chadwm, dusk, hlwm, i3, leftwm, ohmychadwm, qtile) now
   lists `volctl-kiro`: an exact name wins over a provider, so `volctl` pulled chaotic-aur's stock build with the
   PipeWire-suspend crash instead of Kiro's fixed one.
-- New `CATEGORY: Budgie` with the EXTRA-APP `kiro-budgie-keybindings` (scoped to budgie): the Kiro keys as Budgie
-  custom shortcuts. The kiro-iso-builder offers it on a budgie extras page when Budgie is ticked, as the Plasma
-  extras work; ATT installs it with Budgie.
+- **`kiro-budgie-keybindings` ships with Budgie by default and can be unticked** (Erik: "users should be able NOT
+  to install these extras but by default they should be on"): the Kiro keys as Budgie custom shortcuts. It sits in
+  the budgie edition block under a new `## group: kiro optional` section, so the kiro-iso-builder lists it as
+  "BUDGIE extras (kiro)" next to Budgie's own optional packages. (Earlier today it was an opt-in EXTRA-APP, i.e. off
+  by default; that block is gone.)
+- `check_group_drift()` skips `## group: kiro*` sections: they hold Kiro's own packages, not an Arch group, so the
+  check would have warned that the members are gone from Arch.
+
+### Technical Details
+- Checked without building: the build's own `apply_optional_edition_excludes` + `check_group_drift` on a copy of the
+  list with Budgie enabled: the package ships; with it in `package-selection.conf` it is commented out; the drift
+  check reports "Group budgie matches Arch" and nothing for kiro. kiro-iso-builder-nemesis
+  `read_edition_optional({"budgie"})` returns `BUDGIE extras (kiro)`.
 
 ### Files Modified
-- `archiso/packages.x86_64`
+- `archiso/packages.x86_64`, `build-scripts/build-the-iso.sh`
 
 ## 2026.12.01
 

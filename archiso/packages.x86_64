@@ -338,6 +338,8 @@ sddm-git
 #budgie-session
 ## group: budgie optional
 #budgie-desktop-view
+## group: kiro optional
+#kiro-budgie-keybindings
 ### <<< EDITION-BLOCK budgie <<<
 ### >>> EDITION-BLOCK chadwm >>>
 #alacritty
@@ -1266,13 +1268,6 @@ kiro-assistant
 ### >>> EXTRA-APP gscan2pdf | gscan2pdf | extra >>>
 #gscan2pdf
 ### <<< EXTRA-APP gscan2pdf <<<
-
-### CATEGORY: Budgie
-# Scoped to the budgie edition (4th marker field): the kiro-iso-builder offers it on a "budgie" extras page when
-# Budgie is ticked. From nemesis_repo.
-### >>> EXTRA-APP kiro-budgie-keybindings | Kiro Budgie keybindings | nemesis_repo | budgie >>>
-#kiro-budgie-keybindings
-### <<< EXTRA-APP kiro-budgie-keybindings <<<
 
 ### CATEGORY: Plasma
 # Scoped to the plasma edition (4th marker field) — the kiro-iso-builder only offers

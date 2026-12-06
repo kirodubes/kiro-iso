@@ -2,6 +2,16 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.06
+
+### What Changed
+- The awesome, bspwm, i3 and leftwm edition blocks also list `snixembed-kiro`, next to `volctl` (as ATT's lists do
+  now). Those sessions start volctl instead of volumeicon, and its icon only shows in their XEmbed tray through
+  snixembed.
+
+### Files Modified
+- `archiso/packages.x86_64`
+
 ## 2026.12.01
 
 ### What Changed

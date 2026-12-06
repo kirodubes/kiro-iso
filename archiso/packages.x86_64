@@ -281,6 +281,7 @@ sddm-git
 #ttf-hack
 #vicious
 #volctl
+#snixembed-kiro
 #xfce4-terminal
 #dracula-colors-xfce4-terminal
 ## thumbnails for Thunar — keep together
@@ -317,6 +318,7 @@ sddm-git
 #thunar-volman
 #ttf-hack
 #volctl
+#snixembed-kiro
 #xfce4-terminal
 #dracula-colors-xfce4-terminal
 ## thumbnails for Thunar — keep together
@@ -547,6 +549,7 @@ sddm-git
 #thunar-volman
 #ttf-hack
 #volctl
+#snixembed-kiro
 #xfce4-terminal
 #dracula-colors-xfce4-terminal
 ## thumbnails for Thunar — keep together
@@ -586,6 +589,7 @@ sddm-git
 #ttf-material-design-iconic-font
 #ttf-meslo-nerd-font-powerlevel10k
 #volctl
+#snixembed-kiro
 #xfce4-appfinder
 #xfce4-screenshooter
 #xfce4-taskmanager

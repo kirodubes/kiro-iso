@@ -11,6 +11,9 @@
 - Every edition block that lists `volctl` (awesome, bspwm, chadwm, dusk, hlwm, i3, leftwm, ohmychadwm, qtile) now
   lists `volctl-kiro`: an exact name wins over a provider, so `volctl` pulled chaotic-aur's stock build with the
   PipeWire-suspend crash instead of Kiro's fixed one.
+- New `CATEGORY: Budgie` with the EXTRA-APP `kiro-budgie-keybindings` (scoped to budgie): the Kiro keys as Budgie
+  custom shortcuts. The kiro-iso-builder offers it on a budgie extras page when Budgie is ticked, as the Plasma
+  extras work; ATT installs it with Budgie.
 
 ### Files Modified
 - `archiso/packages.x86_64`

@@ -280,7 +280,7 @@ sddm-git
 #thunar-volman
 #ttf-hack
 #vicious
-#volctl
+#volctl-kiro
 #snixembed-kiro
 #xfce4-terminal
 #dracula-colors-xfce4-terminal
@@ -317,7 +317,7 @@ sddm-git
 #thunar-archive-plugin
 #thunar-volman
 #ttf-hack
-#volctl
+#volctl-kiro
 #snixembed-kiro
 #xfce4-terminal
 #dracula-colors-xfce4-terminal
@@ -360,7 +360,7 @@ sddm-git
 #thunar-volman
 #ttf-hack
 #ttf-jetbrains-mono-nerd
-#volctl
+#volctl-kiro
 #snixembed-kiro
 #xfce4-notifyd
 #xfce4-power-manager
@@ -405,7 +405,7 @@ sddm-git
 #thunar-volman
 #ttf-hack
 #ttf-jetbrains-mono-nerd
-#volctl
+#volctl-kiro
 #snixembed-kiro
 #xfce4-notifyd
 #xfce4-power-manager
@@ -509,7 +509,7 @@ sddm-git
 #thunar-volman
 #ttf-hack
 #ttf-jetbrains-mono-nerd
-#volctl
+#volctl-kiro
 #xfce4-notifyd
 #xfce4-power-manager
 #xfce4-screenshooter
@@ -548,7 +548,7 @@ sddm-git
 #thunar-archive-plugin
 #thunar-volman
 #ttf-hack
-#volctl
+#volctl-kiro
 #snixembed-kiro
 #xfce4-terminal
 #dracula-colors-xfce4-terminal
@@ -588,7 +588,7 @@ sddm-git
 #ttf-iosevka-nerd
 #ttf-material-design-iconic-font
 #ttf-meslo-nerd-font-powerlevel10k
-#volctl
+#volctl-kiro
 #snixembed-kiro
 #xfce4-appfinder
 #xfce4-screenshooter
@@ -665,7 +665,7 @@ sddm-git
 #pamixer
 #scrot
 #sxhkd
-#volctl
+#volctl-kiro
 #snixembed-kiro
 #xautolock
 #xclip
@@ -778,7 +778,7 @@ sddm-git
 #thunar-archive-plugin
 #thunar-volman
 #ttf-hack
-#volctl
+#volctl-kiro
 #snixembed-kiro
 #xfce4-terminal
 #dracula-colors-xfce4-terminal

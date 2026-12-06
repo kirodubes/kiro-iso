@@ -8,6 +8,9 @@
 - The awesome, bspwm, i3 and leftwm edition blocks also list `snixembed-kiro`, next to `volctl` (as ATT's lists do
   now). Those sessions start volctl instead of volumeicon, and its icon only shows in their XEmbed tray through
   snixembed.
+- Every edition block that lists `volctl` (awesome, bspwm, chadwm, dusk, hlwm, i3, leftwm, ohmychadwm, qtile) now
+  lists `volctl-kiro`: an exact name wins over a provider, so `volctl` pulled chaotic-aur's stock build with the
+  PipeWire-suspend crash instead of Kiro's fixed one.
 
 ### Files Modified
 - `archiso/packages.x86_64`

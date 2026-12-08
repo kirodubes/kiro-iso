@@ -771,9 +771,12 @@ apply_editions() {
     # SDDM needs Session=budgie-desktop — Session=budgie matches nothing and autologin
     # silently drops to the greeter. Likewise hlwm's session file comes from Arch's
     # herbstluftwm package (xsessions/herbstluftwm.desktop), not a 'hlwm' name.
+    # kiro-xfce ships its own "Kiro Xfce" entry (kiro-xfce.desktop), which creates a missing
+    # ~/.config/xfce4 at login; the plain xfce entry is hidden by kiro-xfce's pacman hook.
     # Map the odd ones here; pass the rest through.
     local sddm_session="${default_sess}"
     case "${default_sess}" in
+        xfce)   sddm_session="kiro-xfce" ;;
         budgie) sddm_session="budgie-desktop" ;;
         hlwm)   sddm_session="herbstluftwm" ;;
     esac

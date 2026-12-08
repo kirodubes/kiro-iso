@@ -2,6 +2,22 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.08
+
+### What Changed
+- **The live ISO logs in to "Kiro Xfce"** (kiro-xfce's own session) instead of the plain Xfce entry, which the
+  promoted kiro-xfce now hides. Tested first in kiro-iso-next (ba95207): the -next ISO autologins through
+  `kiro-xfce-session` and installs with "Kiro Xfce" as the SDDM default.
+
+### Technical Details
+- `kde_settings.conf`: `[Autologin] Session=kiro-xfce`.
+- `build-the-iso.sh` `apply_editions`: `default_session` xfce maps to the SDDM session `kiro-xfce` (next to the
+  budgie and hlwm mappings).
+
+### Files Modified
+- `archiso/airootfs/etc/sddm.conf.d/kde_settings.conf`
+- `build-scripts/build-the-iso.sh`
+
 ## 2026.12.06
 
 ### What Changed

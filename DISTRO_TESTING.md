@@ -6,6 +6,23 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-08 (build 21:26) — v26.12.08, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (metal-B, i7-7700K, Intel HD 630): **release check — "Kiro Xfce" default session**, **kiro-audit 140 / 0 / 0**
+
+| Edition / boot | Install choices | Boot | Result |
+|---|---|---|---|
+| Kiro default (XFCE, X11), English, Belgian keyboard | GPT, **btrfs** (`@` subvolume), unencrypted, swap partition (17 G, `resume=`) + zram (8 G) | UEFI / systemd-boot (default) | Clean install; **kiro-audit 140 PASS / 0 WARN / 0 FAIL**, zero failed units, boot 23.1 s (5.56 s userspace) |
+
+- **Installed system checked:** `ISO_RELEASE=v26.12.08`, `ISO_BUILD` Tue 8 Dec 21:26, kernel 7.3.8-1-cachyos
+  (+ linux-lts 6.18.67), kiro-hwd 26.12-01, kiro-xfce 26.12-04, kiro-system-files 26.12-04; `LANG=en_US.UTF-8`,
+  keymap `be-latin1` / X11 `be`.
+- **The shipped change works:** SDDM `Session=kiro-xfce` on the installed system, so "Kiro Xfce" (kiro-xfce's own
+  session) is the default login, not the plain Xfce entry.
+- Journal errors: only the known BIOS SGX/TDX notices and `gkr-pam: unable to locate daemon control file`.
+- Clears the `/kiro-ready` staleness check: covers kiro-iso dfe01ac / kiro-calamares-config 6997349 (21:22) and the
+  2026-12-03…07 kiro-system-files and edition-block commits, all in this build.
+
+---
+
 ## 2026-12-01 (build 09:03) — v26.12.02, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (riker, i7-7700K, RTX 2060 with all three screens on it): **release respin check — NVIDIA boot line 2, live + installed**, **kiro-audit 138 / 1 / 0**
 
 | Edition / boot | Install choices | Boot | Result |

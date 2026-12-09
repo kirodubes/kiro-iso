@@ -330,6 +330,9 @@ sddm-git
 #poppler-glib
 ### <<< EDITION-BLOCK bspwm <<<
 ### >>> EDITION-BLOCK budgie >>>
+#thunar
+#thunar-archive-plugin
+#thunar-volman
 ## group: budgie
 #budgie-backgrounds
 #budgie-control-center

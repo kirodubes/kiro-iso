@@ -2,6 +2,27 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.09
+
+### What Changed
+- **The Budgie edition now ships thunar.** A Budgie-only ISO built with KIB (`editions="budgie"`) had no file
+  manager at all: Arch's `budgie` group carries none, and thunar normally arrives with the XFCE packages. The Kiro
+  Budgie keys (super + shift + Return / super + shift + f / super + F8) launch **thunar**, so on a Budgie ISO they
+  did nothing, and the desktop's home-folder icon had nothing to open. Found in VirtualBox on the v26.12.09 Budgie
+  test ISO.
+- On the same ISO the **Install kiro** desktop icon was missing because Budgie ships its desktop icons off
+  (`budgie-desktop-view show=false`). That is fixed in **kiro-budgie-keybindings** (dconf default `show=true`), not
+  here; nothing on any Kiro ISO autostarts Calamares, the desktop icon is the way in.
+
+### Technical Details
+- **`archiso/packages.x86_64`**: `thunar`, `thunar-archive-plugin`, `thunar-volman` at the top of the budgie
+  EDITION-BLOCK, before `## group: budgie` (as the cinnamon block lists its extras). That keeps them fixed
+  (not untickable in KIB) and outside `check_group_drift`, which only compares lines under a `## group:` header.
+  The duplicates with the chadwm/xfce blocks are harmless; other blocks already share packages.
+
+### Files Modified
+- `archiso/packages.x86_64`
+
 ## 2026.12.08 — v26.12.08
 
 ### What Changed

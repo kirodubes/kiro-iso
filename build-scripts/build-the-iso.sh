@@ -1131,6 +1131,21 @@ build_iso() {
     sudo mkarchiso -v -w "${buildFolder}" -o "${outFolder}" "${buildFolder}/archiso/"
 }
 
+apply_edition_iso_name() {
+    # KIB builds one edition at a time and every build would be kiro-vYY.MM.DD-x86_64.iso, so a Plasma
+    # build overwrote the Budgie ISO of that day and a test VM could not tell which ISO is its own.
+    # A non-standard editions= set names the ISO after it (kiro-budgie-v26.12.09-x86_64.iso); the
+    # standard xfce + ohmychadwm set keeps the release name that SourceForge and the website use.
+    local sel="${editions-xfce ohmychadwm}" sorted tag new
+    sorted="$(tr ' ' '\n' <<< "${sel}" | sed '/^$/d' | sort | xargs)"
+    [[ "${sorted}" == "ohmychadwm xfce" ]] && return 0
+    tag="$(xargs <<< "${sel}" | tr ' ' '-')"
+    new="${isoLabel%-"${kiroVersion}"-x86_64.iso}-${tag}-${kiroVersion}-x86_64.iso"
+    mv -f "${outFolder}/${isoLabel}" "${outFolder}/${new}"
+    isoLabel="${new}"
+    log_info "ISO named after its edition: ${isoLabel}"
+}
+
 record_build_time() {
     # Append a row to ../BUILD_TIMES.md ## ISO Builds with this build's
     # duration, kernel(s), live squashfs setting, and ISO size. Non-fatal —
@@ -1278,6 +1293,7 @@ main() {
     apply_kernel
     stamp_build_date
     build_iso
+    apply_edition_iso_name
     create_checksums
     remove_buildfolder "${remove_build_folder}"
     record_build_time

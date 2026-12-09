@@ -23,6 +23,23 @@
 ### Files Modified
 - `archiso/packages.x86_64`
 
+
+### ISO named after its edition (KIB builds)
+- **A KIB build of one edition no longer overwrites another one.** Every build was named
+  `kiro-vYY.MM.DD-x86_64.iso`, so a Plasma build replaced the Budgie ISO of the same day, and the per-edition test
+  VMs (`kiro-budgie`, `kiro-plasma`, … made by the local VM script) could not tell which ISO was theirs. A build
+  whose `editions=` is not the standard set now carries the edition in its file name:
+  **`kiro-budgie-v26.12.09-x86_64.iso`**, `kiro-budgie-gnome-v…` for two. The standard **xfce + ohmychadwm** build
+  keeps **`kiro-vYY.MM.DD-x86_64.iso`**, so the release ISO, SourceForge, the website and `/kiro-ready` see no
+  change.
+- **`build-the-iso.sh`**: new **`apply_edition_iso_name`**, run right after `build_iso` and before
+  `create_checksums`. It compares the sorted `editions=` with `ohmychadwm xfce`; otherwise it renames mkarchiso's
+  output and points `isoLabel` at the new name, so the `.sha256`, `.pkglist.txt` and `.sig` follow it. The
+  profiledef `iso_name` / volume label stay as they are, so `verify_version_sync` and the boot label are untouched.
+  KIB needs no change: its Done page takes the newest `*.iso`. Tested on its own with fake `editions=` values
+  (standard set in both orders, unset, `budgie`, `budgie gnome`); a real KIB build is still to come.
+- Files: **`build-scripts/build-the-iso.sh`**
+
 ## 2026.12.08 — v26.12.08
 
 ### What Changed

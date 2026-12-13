@@ -2,6 +2,15 @@
 
 Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v26.12.02** is the current release (there is no August build — July and August are the holiday period).
 
+## v27.01.01 — January 1 (in progress)
+**Why a new ISO:** every desktop gets its own Kiro login entry, and the ohmychadwm keys now work on every tiling desktop.
+- **Your own login entry:** the login screen now shows Kiro Awesome, Kiro Sway, Kiro Xfce and so on. When you have no config folder yet, Kiro creates it at your first login. The old entry is hidden, but it still works.
+- **The same keys on every tiling desktop:** the ohmychadwm keys now work on all of them, AZERTY keyboards included. Press Super + Ctrl + S to see the keybindings overview.
+- Volume, brightness and tray fixes, and app menu icons on the polybar desktops.
+- Hyprland Impasto and Niri DMS now get Kiro's changes to the default config on an update, as long as you never edited it yourself.
+- **Herbstluftwm:** one monitor per screen, each with its own tags.
+- **Hyprland Caelestia and Impasto:** Variety starts only once.
+
 ## v26.12.02 — December 1 (current)
 **Why a new ISO:** a respin of v26.12.01 so the NVIDIA fix is in the download. On NVIDIA cards the login screen now waits for the driver, on the live ISO and after install, instead of sometimes coming up black.
 - **Everything from v26.12.01** below: 13 languages, the CachyOS kernel with LTS as backup, kiro-hwd, Surfn Kiro icons and a signed ISO.

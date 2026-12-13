@@ -6,6 +6,32 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-13 (build 12:18) — v26.12.13, **`linux-cachyos` + `linux-lts`**, **kvm-vm** (QEMU/KVM, UEFI / systemd-boot, virtio graphics without GL): **release check + Ctrl+Alt+H promo key**, **kiro-audit 140 / 0 / 0**
+
+| Edition / boot | Install choices | Boot | Result |
+|---|---|---|---|
+| Kiro default (XFCE, X11), English (US), keyboard us | GPT, ext4, unencrypted, no swap partition + zram (7.7 G) | UEFI / systemd-boot 262.2 (default) | Clean install (Calamares 12:33 → 12:37); **kiro-audit 140 PASS / 0 WARN / 0 FAIL**, zero failed units, boot 4.9 s (2.8 s userspace) |
+
+- **Installed system checked:** `ISO_RELEASE=v26.12.13`, `ISO_BUILD` Sun 13 Dec 12:18, kernel 7.3.8-2-cachyos
+  (+ linux-lts 6.18.67), kiro-hwd 26.12-01, kiro-xfce 26.12-06, kiro-system-files 26.12-07; kiro-calamares-config
+  removed by kiro_final; `LANG=en_US.UTF-8`, keymap `us`; SDDM session "Kiro Xfce".
+- **The build carries the packages v26.12.11 missed:** archlinux-tweak-tool 26.12-15, kiro-calamares-config 26.12-11
+  (slideshow icons, Windows Fast Startup check), kiro-dot-files 26.12-01, kiro-system-files 26.12-07 (kiro-audit
+  INFO rules), kiro-xfce 26.12-06. Only kiro-news was one step behind on the ISO (26.12-05; 26.12-06 landed at 12:28,
+  during the build, text of one news item).
+- **Ctrl+Alt+H on the free Kiro XFCE (kiro-xfce 26.12-06), fresh user at first login:** opens the offline
+  KiroTux XFCE Premium page in Firefox (the default browser); a second press adds a tab in the same window. With every
+  browser's launcher moved aside: the "No web browser found" notification, nothing else opens. With
+  kirotux-xfce-premium 26.12-63 installed: the key opens the app at once; its Status page shows the key as
+  `kiro-xfce-premium-key` (orange) until the next login, then as `kirotux-xfce-premium` (its own).
+- Journal errors: only `virt/tdx: TDX not supported` and `gkr-pam: unable to locate daemon control file`.
+- Clears the `/kiro-ready` staleness check for the kiro-iso 2026-12-09 commits, the kiro-calamares-config 2026-12-10/11
+  commits and the kiro-system-files 2026-12-11 commits: all in this build.
+- QEMU does not cover GPU or hardware; riker (RTX 2060) ran KiroTux XFCE v26.12.13 the same day with nvidia-open
+  620.85.02, 0 flip timeouts.
+
+---
+
 ## 2026-12-08 (build 21:26) — v26.12.08, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (metal-B, i7-7700K, Intel HD 630): **release check — "Kiro Xfce" default session**, **kiro-audit 140 / 0 / 0**
 
 | Edition / boot | Install choices | Boot | Result |

@@ -2,6 +2,26 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.13 — v26.12.13
+
+### What Changed
+- **New ISO v26.12.13 with the packages v26.12.11 missed.** v26.12.11 was built at 09:01 on 11 December, before six
+  Kiro packages were rebuilt that day, so it shipped their older versions. v26.12.13 carries them: the installer
+  config with the new slideshow icons and the Windows Fast Startup check before partitioning, kiro-audit's INFO rules
+  for unticked extras, Kiro Xfce 26.12-06 (Ctrl+Alt+H shows what KiroTux XFCE Premium does), the newest
+  archlinux-tweak-tool and kiro-dot-files.
+- Tested on a QEMU install: kiro-audit 140 / 0 / 0, and Ctrl+Alt+H opens the page in a browser tab, or warns when
+  there is no browser (DISTRO_TESTING.md).
+
+### Technical Details
+- No kiro-iso source changed since 2026-12-09; the version bump (`dev-rel`, `profiledef.sh`, `build-the-iso.sh`) and
+  the build-time row are the only file changes. `/kiro-ready` 6e: 31 of 32 Kiro-owned packages newest; kiro-news is
+  26.12-05 on the ISO (26.12-06 landed at 12:28, during the build; text only, users get it with the first update).
+
+### Files Modified
+- `archiso/airootfs/etc/dev-rel`, `archiso/profiledef.sh`, `build-scripts/build-the-iso.sh`, `BUILD_TIMES.md`,
+  `DISTRO_TESTING.md`, `CHANGELOG.md`
+
 ## 2026.12.09
 
 ### What Changed

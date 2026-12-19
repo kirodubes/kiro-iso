@@ -779,6 +779,7 @@ apply_editions() {
         xfce)   sddm_session="kiro-xfce" ;;
         budgie) sddm_session="budgie-desktop" ;;
         hlwm)   sddm_session="herbstluftwm" ;;
+        xmonad) sddm_session="kiro-xmonad" ;;  # kiro-xmonad hides the upstream xmonad entry
     esac
     local sddm_conf="${buildFolder}/archiso/airootfs/etc/sddm.conf.d/kde_settings.conf"
     [[ -f "${sddm_conf}" ]] && sed -i "s/^Session=.*/Session=${sddm_session}/" "${sddm_conf}"

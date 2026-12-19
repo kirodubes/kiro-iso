@@ -2,6 +2,21 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.19
+
+### What Changed
+- **New edition: xmonad.** An `EDITION-BLOCK xmonad` (kiro-xmonad, xmonad, xmonad-contrib and the same desktop stack as
+  hlwm), so a KIB build or the KiroTux xmonad ISO can carry the new kiro-xmonad edition. Opt-in like the other TWMs.
+- The live session's autologin maps `default_session="xmonad"` to the **kiro-xmonad** session: kiro-xmonad hides the
+  upstream xmonad entry, and only its own session creates and compiles the config.
+
+### Technical Details
+- Block copied from hlwm with kiro-hlwm/herbstluftwm swapped for kiro-xmonad/xmonad/xmonad-contrib. xmonad depends on
+  ghc, so an ISO with this edition is ~0.9 GiB (installed) larger.
+
+### Files Modified
+- `archiso/packages.x86_64`, `build-scripts/build-the-iso.sh`
+
 ## 2026.12.13 — v26.12.13
 
 ### What Changed

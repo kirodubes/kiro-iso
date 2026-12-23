@@ -6,6 +6,17 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-23 (build 09:40) — kiro v26.12.23, **`linux-cachyos` + `linux-lts`**, **kvm-vm** (QEMU, UEFI): **XFCE sounds (ocean)**, **kiro-audit 0 WARN / 0 FAIL**
+
+- Test ISO, 6.4 GB, built in 14m27s, sha256 OK, not released. kiro-xfce 26.12-10, ocean-sound-theme 6.8.4-1.
+- Live session: volume keys, notification and login sound (by command) play once audio is up.
+- Installer driven from the host: Erase disk, ext4, user erik, en_US / us. No errors.
+- Sound output recorded in the VM (`parec` on the sink monitor): real login after a cold start plays 1.4 s into the
+  session; volume keys (10% and Alt 1%) and a notification with a sound hint play; control recording silent.
+- "Enable event sounds" off: all silent. `pacman -Rns ocean-sound-theme`: no errors, the freedesktop sounds take over.
+- ohmychadwm session: no sounds, volume keys work as before.
+- No failed units; journal errors only `TDX not supported` (VM) and `gkr-pam: unable to locate daemon control file`.
+
 ## 2026-12-13 (build 12:18) — v26.12.13, **`linux-cachyos` + `linux-lts`**, **kvm-vm** (QEMU/KVM, UEFI / systemd-boot, virtio graphics without GL): **release check + Ctrl+Alt+H promo key**, **kiro-audit 140 / 0 / 0**
 
 | Edition / boot | Install choices | Boot | Result |

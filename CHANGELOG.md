@@ -7,8 +7,11 @@
 ### What Changed
 - **The tiling edition blocks list `pasystray`** as volume icon instead of `volctl-kiro` + `snixembed-kiro`. snixembed crashed
   after some hours and took the icon with it.
+- **The XFCE edition ships `ocean-sound-theme`**, the sounds kiro-xfce now plays at login, on the volume keys and with
+  notifications that ask for one. Nothing on XFCE depends on it, so users can remove it.
 
 ### Technical Details
+- `ocean-sound-theme` sits in the XFCE edition block, not in TIER 3: the plasma block already lists it.
 - Eight blocks changed (awesome, bspwm, chadwm, dusk, i3, leftwm, ohmychadwm, qtile). In the hlwm and xmonad blocks the
   volctl line is removed: those two configs never started it.
 

@@ -851,6 +851,7 @@ sddm-git
 #xfwm4
 ## Kiro additions to the XFCE edition (not members of Arch's xfce4 group)
 #kiro-xfce
+#ocean-sound-theme
 #pamixer
 #dracula-colors-xfce4-terminal
 ## thumbnails for Thunar — keep together (tumbler itself is in the xfce4 group above)

@@ -1,17 +1,17 @@
 # Kiro ISO — releases, what changed and why
 
-Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v26.12.02** is the current release (there is no August build — July and August are the holiday period).
+Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v26.12.23** is the current release: January's ISO, out early (there is no August build — July and August are the holiday period).
 
-## v27.01.01 — January 1 (in progress)
-**Why a new ISO:** every desktop gets its own Kiro login entry, and the ohmychadwm keys now work on every tiling desktop.
-- **Your own login entry:** the login screen now shows Kiro Awesome, Kiro Sway, Kiro Xfce and so on. When you have no config folder yet, Kiro creates it at your first login. The old entry is hidden, but it still works.
-- **The same keys on every tiling desktop:** the ohmychadwm keys now work on all of them, AZERTY keyboards included. Press Super + Ctrl + S to see the keybindings overview.
-- Volume, brightness and tray fixes, and app menu icons on the polybar desktops.
-- Hyprland Impasto and Niri DMS now get Kiro's changes to the default config on an update, as long as you never edited it yourself.
-- **Herbstluftwm:** one monitor per screen, each with its own tags.
-- **Hyprland Caelestia and Impasto:** Variety starts only once.
+## v26.12.23 — December 23 (current)
+**Why a new ISO:** the January release comes early, with a safer installer, sounds on XFCE and a desktop that stays up when memory runs low.
+- **A safer installer:** it no longer closes by itself when you quickly change the swap or file system. It warns you about a wrong file system in manual partitioning, and about Windows Fast Startup. The "Go Back" button now reads right in French and Spanish.
+- **When memory runs low,** Kiro ends the program that uses the most, and your desktop stays open.
+- **Sounds on XFCE:** at login, on the volume keys and with some notifications. Turn them off in Settings > Appearance.
+- **Your own login entry:** the login screen shows Kiro Xfce, Kiro Awesome, Kiro Sway and so on, and Kiro creates a missing config folder at your first login.
+- **The same keys on every tiling desktop,** AZERTY keyboards included. Press Super + Ctrl + S to see them.
+- **Up to date:** Linux 7.4 with LTS 6.18.70 as backup, NVIDIA driver 620.85.02 and the latest Arch packages.
 
-## v26.12.02 — December 1 (current)
+## v26.12.02 — December 1
 **Why a new ISO:** a respin of v26.12.01 so the NVIDIA fix is in the download. On NVIDIA cards the login screen now waits for the driver, on the live ISO and after install, instead of sometimes coming up black.
 - **Everything from v26.12.01** below: 13 languages, the CachyOS kernel with LTS as backup, kiro-hwd, Surfn Kiro icons and a signed ISO.
 - **Fresher tools:** the latest Arch Linux Tweak Tool, Ohmychadwm and its Tweak Tool, and Kiro's XFCE settings.

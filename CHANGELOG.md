@@ -2,6 +2,19 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.23
+
+### What Changed
+- **The tiling edition blocks list `pasystray`** as volume icon instead of `volctl-kiro` + `snixembed-kiro`. snixembed crashed
+  after some hours and took the icon with it.
+
+### Technical Details
+- Eight blocks changed (awesome, bspwm, chadwm, dusk, i3, leftwm, ohmychadwm, qtile). In the hlwm and xmonad blocks the
+  volctl line is removed: those two configs never started it.
+
+### Files Modified
+- `archiso/packages.x86_64`
+
 ## 2026.12.19
 
 ### What Changed

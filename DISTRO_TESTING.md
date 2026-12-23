@@ -6,6 +6,23 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-23 (build 13:03) — kiro v26.12.23, **`linux-cachyos` + `linux-lts`**, **kvm-vm** (QEMU, BIOS / grub and UEFI / systemd-boot): **partition page crash fixed**, **kiro-audit 146 / 0 / 0** on both
+
+| Boot | Install choices | Result |
+|---|---|---|
+| BIOS / grub | MSDOS, ext4, swap partition (6 G) + zram | Clean install (13:13 → 13:19), boot 4.8 s, **kiro-audit 146 PASS / 0 WARN / 0 FAIL**, no failed units |
+| UEFI / systemd-boot | GPT, btrfs (`@` subvolume), no swap partition + zram | Clean install (13:13 → 13:20), boot 5.6 s, **kiro-audit 146 PASS / 0 WARN / 0 FAIL**, no failed units |
+
+- Replaces the 09:40 build, which carried calamares r38-8 and could crash on the partition page. This one has r38-9;
+  every Kiro package on it is the newest one. Built in 10m19s, sha256 OK, not released.
+- **Partition page:** 10 fresh installer starts per firmware, 45 s of swap and file system changes at random speed in each:
+  20 of 20 alive (1,043 choices BIOS, 1,044 UEFI). Then about 60 more in the installer opened from the desktop icon, and
+  the full install continued from there.
+- Installed system: kernel 7.4.0-1-cachyos, kiro-system-files 26.12-17 (low-memory policy active with the desktop logged
+  in), kiro-xfce 26.12-10, session "Kiro Xfce", English (US). The login sound plays after a cold start on both.
+- Journal errors only `TDX not supported` (VM) and `gkr-pam: unable to locate daemon control file`.
+- QEMU does not cover GPU or hardware: no bare-metal install of this build yet.
+
 ## 2026-12-23 (build 09:40) — kiro v26.12.23, **`linux-cachyos` + `linux-lts`**, **kvm-vm** (QEMU, UEFI): **XFCE sounds (ocean)**, **kiro-audit 0 WARN / 0 FAIL**
 
 - Test ISO, 6.4 GB, built in 14m27s, sha256 OK, not released. kiro-xfce 26.12-10, ocean-sound-theme 6.8.4-1.

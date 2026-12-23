@@ -2,15 +2,22 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
-## 2026.12.23
+## 2026.12.23 — v26.12.23
 
 ### What Changed
+- **New ISO v26.12.23 with an installer that no longer crashes on the partition page.** Changing the swap or file system
+  choice could close the whole installer. The build of 09:40 still had that fault (calamares r38-8) and is replaced by the
+  build of 13:03 with calamares r38-9.
+- **Low memory no longer closes the whole desktop** (kiro-system-files 26.12-17): the program that uses the most memory is
+  ended, and the desktop stays up.
 - **The tiling edition blocks list `pasystray`** as volume icon instead of `volctl-kiro` + `snixembed-kiro`. snixembed crashed
   after some hours and took the icon with it.
 - **The XFCE edition ships `ocean-sound-theme`**, the sounds kiro-xfce now plays at login, on the volume keys and with
   notifications that ask for one. Nothing on XFCE depends on it, so users can remove it.
 
 ### Technical Details
+- Tested in QEMU with and without UEFI: 20 fresh installer starts with 2,087 quick choices, no crash; one full install
+  each, kiro-audit 146 / 0 / 0 (DISTRO_TESTING.md).
 - `ocean-sound-theme` sits in the XFCE edition block, not in TIER 3: the plasma block already lists it.
 - Eight blocks changed (awesome, bspwm, chadwm, dusk, i3, leftwm, ohmychadwm, qtile). In the hlwm and xmonad blocks the
   volctl line is removed: those two configs never started it.

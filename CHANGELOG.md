@@ -16,7 +16,7 @@
   volctl line is removed: those two configs never started it.
 
 ### Files Modified
-- `archiso/packages.x86_64`
+- `archiso/packages.x86_64`, `CLAUDE.md` (a change here goes into kiro-iso-next in the same turn)
 
 ## 2026.12.19
 

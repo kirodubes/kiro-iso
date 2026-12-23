@@ -11,6 +11,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `kiro-iso`      | **Production** — stable kernel, tested packages, released to users                      | `kiro-calamares-config`      |
 | `kiro-iso-next` | **Beta/Testing** — experimental features, kernel changes, new packages under evaluation | `kiro-calamares-config-next` |
 
+**Keep `kiro-iso-next` in sync:** a change made here goes into `kiro-iso-next` in the same turn (commit and push both). Only names, versions
+and the `-next`/`-nemesis` package swaps may differ.
+
 ## Project
 
 Custom Arch Linux ISO builder based on ArchISO. Produces a live/installable ISO with XFCE4 + ohmychadwm desktop, pre-configured packages, and systemd optimizations.

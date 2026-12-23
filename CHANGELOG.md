@@ -8,6 +8,8 @@
 - **New ISO v26.12.23 with an installer that no longer crashes on the partition page.** Changing the swap or file system
   choice could close the whole installer. The build of 09:40 still had that fault (calamares r38-8) and is replaced by the
   build of 13:03 with calamares r38-9.
+- **The installer warns about a wrong file system** for `/` or the EFI partition in manual partitioning, and the "Go Back"
+  button reads right in French and Spanish (calamares r38-10, kiro-calamares-config 26.12-18; build of 16:45).
 - **Low memory no longer closes the whole desktop** (kiro-system-files 26.12-17): the program that uses the most memory is
   ended, and the desktop stays up.
 - **The tiling edition blocks list `pasystray`** as volume icon instead of `volctl-kiro` + `snixembed-kiro`. snixembed crashed
@@ -16,7 +18,9 @@
   notifications that ask for one. Nothing on XFCE depends on it, so users can remove it.
 
 ### Technical Details
-- Tested in QEMU with and without UEFI: 20 fresh installer starts with 2,087 quick choices, no crash; one full install
+- Release build: 16:45 (it replaces 15:21, which had calamares r38-9). Installed on picard (Intel), riker (NVIDIA) and in QEMU
+  with and without UEFI: kiro-audit 0 WARN / 0 FAIL on all four, partition page 20 of 20 alive.
+- The build of 13:03, tested in QEMU with and without UEFI: 20 fresh installer starts with 2,087 quick choices, no crash; one full install
   each, kiro-audit 146 / 0 / 0 (DISTRO_TESTING.md).
 - `ocean-sound-theme` sits in the XFCE edition block, not in TIER 3: the plasma block already lists it.
 - Eight blocks changed (awesome, bspwm, chadwm, dusk, i3, leftwm, ohmychadwm, qtile). In the hlwm and xmonad blocks the

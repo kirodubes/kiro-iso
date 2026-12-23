@@ -6,6 +6,37 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-23 (build 16:45) — kiro v26.12.23, **`linux-cachyos` + `linux-lts`**, two real computers + **kvm-vm**: **release check, new installer (calamares r38-10)**, **kiro-audit 0 WARN / 0 FAIL on all four**
+
+| System | Install choices | Result |
+|---|---|---|
+| metal-B (picard), Intel HD 630, UEFI / systemd-boot | English (US), Belgian keyboard, btrfs, swap file (8 G) + zram | **kiro-audit 146 / 0 / 0**, kiro-verify 0 FAIL |
+| riker, NVIDIA RTX 2060, three screens, UEFI / systemd-boot | English (US), Belgian keyboard, xfs, swap partition (17 G) + zram | **kiro-audit 145 / 0 / 0**, kiro-verify 0 FAIL, nvidia-open 620.85.02 |
+| kvm-vm, BIOS / grub | Spanish, ext4, no swap partition + zram | **kiro-audit 146 / 0 / 0**, boot 8.8 s |
+| kvm-vm, UEFI / systemd-boot | French, ext4, no swap partition + zram | **kiro-audit 145 / 0 / 0**, boot 4.4 s |
+
+- **Installer texts:** the button before the install reads "Retour" (French) and "Regresar" (Spanish).
+- **Manual partitioning:** f2fs for `/` and ext4 for `/boot/efi` each give a warning that names the mistake, after Next. It is a
+  warning, not a block: OK lets the user continue. The text is in English in the French installer.
+- **Partition page:** 20 fresh installer starts (10 BIOS, 10 UEFI), 45 s of quick swap and file system changes each: 20 of 20
+  alive, 2,167 choices.
+- **Both real computers also started once with linux-lts 6.18.70:** kiro-audit 0 WARN / 0 FAIL, no failed units; back on
+  7.4.0-1-cachyos afterwards. No core dumps, no NVIDIA flip timeouts or Xid errors.
+- Login sound recorded in both VMs (1.35 s and 1.65 s into the session). Not measured on the real computers.
+- Journal: known harmless lines only (TDX, SGX, `gkr-pam`; on riker also the nvidia_drm topology warning, the ucsi_ccg timeout
+  and the missing `fsck.xfs`, the disk mounts cleanly).
+- Built in 11m44s, sha256 and signature OK, all 33 Kiro packages the newest. Not covered: AMD graphics, laptops, encryption,
+  Wi-Fi, suspend.
+
+## 2026-12-23 (build 15:21) — kiro v26.12.23, **`linux-cachyos` + `linux-lts`**, **kvm-vm** (QEMU, UEFI / systemd-boot): replaced by the 16:45 build, **kiro-audit 145 / 0 / 0**
+
+- Replaces the 13:03 build; no shipped source changed in between. Built in 11m10s, sha256 OK, every Kiro package on it is the newest one.
+- Install: GPT, ext4, unencrypted, no swap partition + zram (7.7 G), English (US), Belgian keyboard. Installer finished at 15:42
+  without errors in its log.
+- Installed system: boot 7.5 s, **kiro-audit 145 PASS / 0 WARN / 0 FAIL**, no failed units, no core dumps, kernel 7.4.0-1-cachyos,
+  calamares removed by the installer. Journal errors only `TDX not supported` (VM).
+- Not covered: BIOS boot of this build (the 13:03 build passed), GPU and hardware.
+
 ## 2026-12-23 (build 13:03) — kiro v26.12.23, **`linux-cachyos` + `linux-lts`**, **kvm-vm** (QEMU, BIOS / grub and UEFI / systemd-boot): **partition page crash fixed**, **kiro-audit 146 / 0 / 0** on both
 
 | Boot | Install choices | Result |

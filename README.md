@@ -4,11 +4,12 @@
   <img src="images/kiro.jpg" alt="Kiro" width="220" />
 </p>
 
-![Kiro Desktop - XFCE](images/kiro-xfce.jpg)
+![Kiro with XFCE: the menu, Thunar and a terminal](images/kiro-xfce.jpg)
 
-![Kiro Desktop - Chadwm](images/kiro-chadwm.jpg)
-
-![Kiro Desktop - Ohmychadwm](images/kiro-ohmychadwm.jpg)
+| | |
+|:---:|:---:|
+| ![Kiro with Ohmychadwm: three tiled windows](images/kiro-ohmychadwm.jpg) | ![The Themes page of the Ohmychadwm Tweak Tool](images/kiro-ohmychadwm-themes.jpg) |
+| Ohmychadwm: windows arrange themselves | Ohmychadwm Tweak Tool: a whole look in one click |
 
 ---
 

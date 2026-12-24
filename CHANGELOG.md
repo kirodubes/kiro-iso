@@ -5,6 +5,7 @@
 ## 2026.12.24
 
 ### What Changed
+- **New pictures of Kiro in the README:** three dark ones from v26.12.23 replace those of June 2025.
 - **The README tells about KiroTux:** the 20 editions, seven pictures, and links to the website and Ko-fi.
 - **`broadcom-wl-dkms` comes from Arch again** (was pinned to the CachyOS repo, which dropped the package, so the ISO build stopped with
   "target not found"). Arch's 6.30.223.271-51 builds on kernel 7.3.10; the old reason for the pin (Arch's -47 failed on kernel 7.1) is gone.
@@ -16,7 +17,7 @@
 ### Files Modified
 - `archiso/packages.x86_64`
 - `RELEASES.md`
-- `README.md`, `images/kirotux-*.jpg`
+- `README.md`, `images/kirotux-*.jpg`, `images/kiro-xfce.jpg`, `images/kiro-ohmychadwm.jpg`, `images/kiro-ohmychadwm-themes.jpg`, `images/kiro-chadwm.jpg` (removed)
 
 ## 2026.12.23 — v26.12.23
 

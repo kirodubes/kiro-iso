@@ -280,11 +280,11 @@ And there's a lot you get for free — every Kiro app ships free and open, now g
 <!--
 =============================================================================
 HOW THIS FILE IS GENERATED (runnable version: the /kiro-release command; keep
-both in sync). Since 2026/07/01 only vYY.MM.01 is a release: ONE section per
-month, never one per mid-month test build.
+both in sync). Any day can become a release day: ONE section per released ISO,
+whatever its date, never one per test build.
 
-1. Baseline = the commit that built the last documented .01:
-       git log -S'iso_version="vYY.MM.01"' --format='%h %ad' -- archiso/profiledef.sh
+1. Baseline = the commit that built the last documented release:
+       git log -S'iso_version="vYY.MM.DD"' --format='%h %ad' -- archiso/profiledef.sh
    Its date is the start date for every repo.
 
 2. kiro-iso: diff <base>..HEAD minus per-build noise (profiledef.sh, dev-rel,

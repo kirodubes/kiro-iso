@@ -2,6 +2,15 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.24
+
+### What Changed
+- **Any day can become a release day:** the procedure note at the bottom of `RELEASES.md` no longer assumes that a release
+  falls on the first of the month. One section per released ISO, whatever its date.
+
+### Files Modified
+- `RELEASES.md`
+
 ## 2026.12.23 — v26.12.23
 
 ### What Changed

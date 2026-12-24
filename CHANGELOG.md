@@ -5,10 +5,13 @@
 ## 2026.12.24
 
 ### What Changed
+- **The free Gaming Tweak Tool is on the ISO** (`gaming-tweak-tool`, in the block of Kiro's apps): it sets up Steam and GameMode.
+  Super + Ctrl + Shift + G opens it on the desktops that have that key.
 - **Any day can become a release day:** the procedure note at the bottom of `RELEASES.md` no longer assumes that a release
   falls on the first of the month. One section per released ISO, whatever its date.
 
 ### Files Modified
+- `archiso/packages.x86_64`
 - `RELEASES.md`
 
 ## 2026.12.23 — v26.12.23

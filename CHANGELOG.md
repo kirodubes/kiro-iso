@@ -5,6 +5,8 @@
 ## 2026.12.24
 
 ### What Changed
+- **`broadcom-wl-dkms` comes from Arch again** (was pinned to the CachyOS repo, which dropped the package, so the ISO build stopped with
+  "target not found"). Arch's 6.30.223.271-51 builds on kernel 7.3.10; the old reason for the pin (Arch's -47 failed on kernel 7.1) is gone.
 - **The free Gaming Tweak Tool is on the ISO** (`gaming-tweak-tool`, in the block of Kiro's apps): it sets up Steam and GameMode.
   Super + Ctrl + Shift + G opens it on the desktops that have that key.
 - **Any day can become a release day:** the procedure note at the bottom of `RELEASES.md` no longer assumes that a release

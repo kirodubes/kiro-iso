@@ -5,6 +5,7 @@
 ## 2026.12.24
 
 ### What Changed
+- **The README tells about KiroTux:** the 20 editions, a picture, and links to the website and Ko-fi.
 - **`broadcom-wl-dkms` comes from Arch again** (was pinned to the CachyOS repo, which dropped the package, so the ISO build stopped with
   "target not found"). Arch's 6.30.223.271-51 builds on kernel 7.3.10; the old reason for the pin (Arch's -47 failed on kernel 7.1) is gone.
 - **The free Gaming Tweak Tool is on the ISO** (`gaming-tweak-tool`, in the block of Kiro's apps): it sets up Steam and GameMode.
@@ -15,6 +16,7 @@
 ### Files Modified
 - `archiso/packages.x86_64`
 - `RELEASES.md`
+- `README.md`, `images/kirotux-plasma.jpg`
 
 ## 2026.12.23 — v26.12.23
 

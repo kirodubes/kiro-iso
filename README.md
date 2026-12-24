@@ -34,6 +34,23 @@ Want to build your own? See [Building KIRO](#building-kiro) below.
 
 ---
 
+## KiroTux: 20 desktops, 20 ISOs
+
+[![KiroTux Plasma in a dark look, with Dolphin and Konsole](images/kirotux-plasma.jpg)](https://kiroproject.be/kirotux.html)
+
+Want a desktop that is ready to enjoy? Every **KiroTux** edition is its own installable ISO, built on Kiro, with its own premium app
+that changes the whole look in one click.
+
+- **Classic desktops:** Plasma, Cinnamon, XFCE
+- **Wayland:** Hyprland (Caelestia, DMS, Impasto, Noctalia), Niri (DMS, Noctalia), Wayfire
+- **X11 tiling:** Awesome, Bspwm, Chadwm, Dusk, Herbstluftwm, i3, Leftwm, Ohmychadwm, Qtile, Xmonad
+
+KiroTux works with donations, from €10 for each edition (€15 for Hyprland Impasto). Every donation helps keep Kiro free.
+
+**[See all 20 editions](https://kiroproject.be/kirotux.html)** · **[Get KiroTux on Ko-fi](https://ko-fi.com/erikdubois/shop)**
+
+---
+
 ## Features
 
 - **Reproducible Builds** — Script-driven, consistent ISO creation

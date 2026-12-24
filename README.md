@@ -41,6 +41,17 @@ Want to build your own? See [Building KIRO](#building-kiro) below.
 Want a desktop that is ready to enjoy? Every **KiroTux** edition is its own installable ISO, built on Kiro, with its own premium app
 that changes the whole look in one click.
 
+| | |
+|:---:|:---:|
+| [![KiroTux Hyprland](images/kirotux-hyprland.jpg)](https://kiroproject.be/kirotux-hyprland-noctalia.html) | [![KiroTux Niri](images/kirotux-niri.jpg)](https://kiroproject.be/kirotux-niri-noctalia.html) |
+| Hyprland | Niri |
+| [![KiroTux Cinnamon](images/kirotux-cinnamon.jpg)](https://kiroproject.be/kirotux-cinnamon.html) | [![KiroTux XFCE](images/kirotux-xfce.jpg)](https://kiroproject.be/kirotux-xfce.html) |
+| Cinnamon | XFCE |
+| [![KiroTux Ohmychadwm](images/kirotux-ohmychadwm.jpg)](https://kiroproject.be/kirotux-ohmychadwm.html) | [![KiroTux Awesome](images/kirotux-awesome.jpg)](https://kiroproject.be/kirotux-awesome.html) |
+| Ohmychadwm | Awesome |
+
+More pictures: [the gallery on GitHub](https://github.com/kirodubes/kiro-discussions/wiki/Gallery).
+
 - **Classic desktops:** Plasma, Cinnamon, XFCE
 - **Wayland:** Hyprland (Caelestia, DMS, Impasto, Noctalia), Niri (DMS, Noctalia), Wayfire
 - **X11 tiling:** Awesome, Bspwm, Chadwm, Dusk, Herbstluftwm, i3, Leftwm, Ohmychadwm, Qtile, Xmonad

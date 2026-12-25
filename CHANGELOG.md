@@ -2,6 +2,14 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.25
+
+### What Changed
+- **The README counts 22 KiroTux editions:** GNOME and MATE joined the classic desktops.
+
+### Files Modified
+- `README.md`
+
 ## 2026.12.24
 
 ### What Changed

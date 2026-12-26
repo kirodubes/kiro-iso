@@ -14,6 +14,9 @@ These installs were done with the first v27.01.01 build. The ISO was then built 
 **The final ISO (build 11:05) on riker:** live on the NVIDIA line with three screens, then a full install in Italian, xfs, swap without hibernate,
 systemd-boot: 3 min 37 s, no errors, **kiro-audit 145 / 0 / 0**. The logout menu darkens all three screens on Xfce and Ohmychadwm, and Escape closes it.
 
+**The final ISO without UEFI (VM):** German, GRUB, LUKS2 encryption, ext4, swap: installs without errors, asks the passphrase once, and reaches the login screen
+twice out of two, **kiro-audit 150 / 1 / 0**. The one warning is the VM itself: it got fewer processors after the install.
+
 | | Yoga | picard | riker |
 |---|---|---|---|
 | **Graphics** | Intel HD 620 + AMD R5 M330 without outputs | Intel HD 630 | NVIDIA RTX 2060, three screens |
@@ -31,7 +34,7 @@ systemd-boot: 3 min 37 s, no errors, **kiro-audit 145 / 0 / 0**. The logout menu
 - **Desktop test on picard:** Ohmychadwm no failures; Xfce good apart from Super + Q, which is known and accepted.
 - Known: a kernel warning from `i915` (`skl_get_cdclk`) after suspend on picard, resume works; on the Yoga the Ethernet tuning rule uses the old
   card name at start-up, so it is not applied, and the network works.
-- Not tested in this round: BIOS computers, encryption, the legacy NVIDIA driver.
+- Not tested in this round: a real BIOS computer, encryption on a real computer, the legacy NVIDIA driver.
 
 ## 2026-12-26 (build 08:12) — v26.12.26, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (Yoga, Intel HD 620 + AMD Radeon R5 M330 without outputs): **test build for the X.Org 26.1 fix**, **kiro-audit 145 / 0 / 0**
 

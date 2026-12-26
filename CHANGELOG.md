@@ -5,6 +5,8 @@
 ## 2026.12.26
 
 ### What Changed
+- **The free Virtual Machine Tweak Tool is on the ISO** (`virtual-machine-tweak-tool`, next to the Gaming Tweak Tool): it sets up QEMU with
+  virt-manager, or VirtualBox, when the user asks for it. Nothing of those is on the ISO.
 - **The new installer in pictures:** `INSTALLER.md` shows every page, the 14 slides during the install and all 60 slides of Discover Kiro, 83 pictures from
   the v27.01.01 ISO. The README has a part about the installer with a link to it.
 - **Release v27.01.01**, built today, ahead of its date. Laptops with a second graphics chip without outputs get a desktop again (`kiro-system-files`), the

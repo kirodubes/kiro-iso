@@ -10,6 +10,7 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | Version    | Kernel(s)                  | Squashfs       | Duration | ISO size | Notes                                    |
 |------------------|------------|----------------------------|----------------|----------|----------|------------------------------------------|
+| 2026-12-26 10:17 | v27.01.01 | linux-cachyos linux-lts | zstd L6 -b 1M | 16m46s | 6.3G | |
 | 2026-12-26 08:12 | v26.12.26 | linux-cachyos linux-lts | zstd L6 -b 1M | 11m19s | 6.3G | |
 | 2026-12-23 16:57 | v26.12.23 | linux-cachyos linux-lts | zstd L6 -b 1M | 11m44s | 6.4G | |
 | 2026-12-23 15:32 | v26.12.23 | linux-cachyos linux-lts | zstd L6 -b 1M | 11m10s | 6.4G | |

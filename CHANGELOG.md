@@ -5,10 +5,13 @@
 ## 2026.12.26
 
 ### What Changed
+- **The Plank dock is on the ISO** (`plank-reloaded-git`, Chaotic-AUR, under 1 MB to download). Our 200 dock themes were already there, without the dock. It does
+  not start by itself: open Plank from the menu.
 - **The live session starts up to 30 s sooner without NVIDIA.** The login screen waited for an NVIDIA driver on every boot line; now only on the
   NVIDIA lines (`ExecStartPre` instead of a target and a udev rule). Same file as KiroTux MATE, proven on an RTX 2060.
 
 ### Files Modified
+- `archiso/packages.x86_64`
 - `archiso/airootfs/etc/systemd/system/display-manager.service.d/10-kiro-live-nvidia.conf`; removed: `kiro-live-nvidia-drm.target`,
   `etc/udev/rules.d/71-kiro-live-nvidia-drm.rules`
 

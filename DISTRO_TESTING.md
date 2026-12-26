@@ -6,6 +6,30 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-26 — v27.01.01, **`linux-cachyos` + `linux-lts`**, three bare-metal **UEFI** computers (Yoga, picard, riker): **release check**, **kiro-audit 0 WARN / 0 FAIL on all three**
+
+These installs were done with the first v27.01.01 build. The ISO was then built once more, only to take in ArchLinux Logout 26.12-09
+(the installs had 26.12-07).
+
+| | Yoga | picard | riker |
+|---|---|---|---|
+| **Graphics** | Intel HD 620 + AMD R5 M330 without outputs | Intel HD 630 | NVIDIA RTX 2060, three screens |
+| **Live menu** | Intel / AMD line | Intel / AMD line | NVIDIA line |
+| **Install** | Spanish, btrfs, swap with hibernate, systemd-boot, Wi-Fi | French, ext4, swap, GRUB through the Calamares Tweak Tool | English, ext4, swap with hibernate, systemd-boot |
+| **Install time** | 7 min 44 s | 2 min 57 s | 3 min 20 s |
+| **X.Org 26.1 fix** | active (`AutoAddGPU` off) | "not needed" | "not needed" |
+| **Five restarts** | 5 / 5, 15.4-15.6 s | 5 / 5, 17.9-18.0 s | 5 / 5, 24.0-24.1 s |
+| **Sleep** | hibernate | suspend | hibernate and suspend |
+| **kiro-audit** | 147 / 0 / 0 | 146 / 0 / 0 | 145 / 0 / 0 |
+
+- **New installer slides and Discover:** good in Spanish, French and English. Nothing of the installer or of Discover stays on the installed system.
+- **New live wait for NVIDIA:** the desktop came up on all three screens of riker, 36 s after power-on.
+- **Second kernel** (`linux-lts` 6.18.71) on riker: NVIDIA, three screens, no failed units.
+- **Desktop test on picard:** Ohmychadwm no failures; Xfce good apart from Super + Q, which is known and accepted.
+- Known: a kernel warning from `i915` (`skl_get_cdclk`) after suspend on picard, resume works; on the Yoga the Ethernet tuning rule uses the old
+  card name at start-up, so it is not applied, and the network works.
+- Not tested in this round: BIOS computers, encryption, the legacy NVIDIA driver.
+
 ## 2026-12-26 (build 08:12) — v26.12.26, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (Yoga, Intel HD 620 + AMD Radeon R5 M330 without outputs): **test build for the X.Org 26.1 fix**, **kiro-audit 145 / 0 / 0**
 
 - **Live, AMD / Intel line:** the desktop comes up. `kiro-xorg-headless-gpu` saw the chip without outputs and switched `AutoAddGPU` off; no crash. Login screen
@@ -201,7 +225,7 @@ kiro-audit 0 WARN / 0 FAIL: metal-A line 2 GRUB-UEFI btrfs Italian (141); Medion
 then with LUKS2 (144); Yoga line 4 hibernate Wi-Fi (140, resume works); metal-B offline xfs swap file Spanish
 (140, bundled intel-ucode); MSI line 3 kiro-hwd 580xx + prime (140). All 5 boot lines, systemd-boot / GRUB-UEFI /
 GRUB-BIOS, ext4 / btrfs / xfs, all 4 swap choices, cable / Wi-Fi / offline, both kernels.
-**ISO verification on hq:** `gpg --verify` → Good signature from "Kiro Signing Key" (primary fingerprint
+**ISO verification on the main dev machine:** `gpg --verify` → Good signature from "Kiro Signing Key" (primary fingerprint
 `D965 8D54 6AD4 8015 CABC 612B 149A BD0C 3A05 63EE`, signed with subkey `…33B7 61B0 EE5A D4FD`); `sha256sum -c` OK.
 Open minor findings (none blocking): ohmychadwm Super+F7 → `virtualbox` (not on the ISO); cachyos-pi-scan text stays
 English; nvidia-open 620 `drm_sysfs` WARNING on 6.18 LTS (riker); xfce4-notifyd start attempts with no display at a

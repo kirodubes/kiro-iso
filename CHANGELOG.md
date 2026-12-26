@@ -5,6 +5,9 @@
 ## 2026.12.26
 
 ### What Changed
+- **Release v27.01.01**, built today, ahead of its date. Laptops with a second graphics chip without outputs get a desktop again (`kiro-system-files`), the
+  installer has a new slideshow and a Discover button, Discover is also on the live desktop (`kiro-calamares-config`), and the Gaming Tweak Tool
+  stays on the ISO as a package of its own instead of a dependency.
 - **The Plank dock is on the ISO** (`plank-reloaded-git`, Chaotic-AUR, under 1 MB to download). Our 200 dock themes were already there, without the dock. It does
   not start by itself: open Plank from the menu.
 - **The live session starts up to 30 s sooner without NVIDIA.** The login screen waited for an NVIDIA driver on every boot line; now only on the

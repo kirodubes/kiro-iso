@@ -11,6 +11,9 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 These installs were done with the first v27.01.01 build. The ISO was then built once more, only to take in ArchLinux Logout 26.12-09
 (the installs had 26.12-07).
 
+**The final ISO (build 11:05) on riker:** live on the NVIDIA line with three screens, then a full install in Italian, xfs, swap without hibernate,
+systemd-boot: 3 min 37 s, no errors, **kiro-audit 145 / 0 / 0**. The logout menu darkens all three screens on Xfce and Ohmychadwm, and Escape closes it.
+
 | | Yoga | picard | riker |
 |---|---|---|---|
 | **Graphics** | Intel HD 620 + AMD R5 M330 without outputs | Intel HD 630 | NVIDIA RTX 2060, three screens |

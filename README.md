@@ -35,6 +35,20 @@ Want to build your own? See [Building KIRO](#building-kiro) below.
 
 ---
 
+## The installer
+
+[![The Welcome page of the Kiro installer](images/installer/pic-02-welcome.webp)](INSTALLER.md)
+
+Answer a few questions, press Install, and discover what is on board while Kiro is copied to your disk. In 14 languages.
+
+| [![Your new desktop](images/installer/inst-01.webp)](images/installer/inst-01.webp) | [![One app for your whole system](images/installer/disc-05.webp)](images/installer/disc-05.webp) | [![Ready to play](images/installer/inst-08.webp)](images/installer/inst-08.webp) |
+|:---:|:---:|:---:|
+| Your new desktop | One app for your whole system | Ready to play |
+| [![Our own icons](images/installer/disc-08.webp)](images/installer/disc-08.webp) | [![Kiro or KiroTux?](images/installer/inst-12.webp)](images/installer/inst-12.webp) | [![22 desktops to discover](images/installer/inst-13.webp)](images/installer/inst-13.webp) |
+| Our own icons | Kiro or KiroTux? | 22 desktops to discover |
+
+**[See every screen of the installer, and all 60 Discover slides](INSTALLER.md)**
+
 ## KiroTux: 22 desktops, 22 ISOs
 
 [![KiroTux Plasma in a dark look, with Dolphin and Konsole](images/kirotux-plasma.jpg)](https://kiroproject.be/kirotux.html)

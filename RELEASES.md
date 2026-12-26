@@ -1,8 +1,21 @@
 # Kiro ISO — releases, what changed and why
 
-Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v26.12.23** is the current release: January's ISO, out early (there is no August build — July and August are the holiday period).
+Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v27.01.01** is the current release: January's ISO, out early (there is no August build — July and August are the holiday period).
 
-## v26.12.23 — December 23 (current)
+## v27.01.01 — December 26 (current)
+**Why a new ISO:** some laptops with two graphics chips got a black screen instead of a desktop. This ISO fixes that. The installer also shows you what you are getting now.
+- **No more black screen on laptops with two graphics chips.** The new X.Org crashes when the second chip has no screen connected to it. Kiro sees that at start-up and avoids it, on the live ISO and after install.
+- **Discover Kiro:** a new icon on the live desktop, and a button in the installer, show in pictures what is on board, and the KiroTux editions too.
+- **New pictures while you install,** in 14 languages. Go forward, go back, or pause.
+- **Gaming Tweak Tool is on board:** it sets up Steam and the right drivers for your graphics card, with 57 games, emulators and game engines, one click each.
+- **Plank, a dock for your favourite apps.** Open it from the menu; Kiro has 200 themes for it.
+- **A faster live start:** without an NVIDIA card you no longer wait up to 30 seconds.
+- **ArchLinux Logout with more than one screen:** all screens go dark now, and you choose which one gets the buttons.
+- **A new Kiro News page:** a picture with every item, and filters for the topics you like.
+- **Up to date:** Linux 7.4 with LTS 6.18.71 as backup, NVIDIA driver 620.85.02, the December firmware and the latest Arch packages.
+- **Packages:** + `gaming-tweak-tool`, `plank-reloaded-git`
+
+## v26.12.23 — December 23
 **Why a new ISO:** the January release comes early, with a safer installer, sounds on XFCE and a desktop that stays up when memory runs low.
 - **A safer installer:** it no longer closes by itself when you quickly change the swap or file system. It warns you about a wrong file system in manual partitioning, and about Windows Fast Startup. The "Go Back" button now reads right in French and Spanish.
 - **When memory runs low,** Kiro ends the program that uses the most, and your desktop stays open.

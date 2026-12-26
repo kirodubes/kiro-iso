@@ -6,6 +6,16 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-26 (build 08:12) — v26.12.26, **`linux-cachyos` + `linux-lts`**, bare metal **UEFI / systemd-boot** (Yoga, Intel HD 620 + AMD Radeon R5 M330 without outputs): **test build for the X.Org 26.1 fix**, **kiro-audit 145 / 0 / 0**
+
+- **Live, AMD / Intel line:** the desktop comes up. `kiro-xorg-headless-gpu` saw the chip without outputs and switched `AutoAddGPU` off; no crash. Login screen
+  at 22.6 s: the 30 s wait for an NVIDIA driver is gone.
+- **Install:** German, Belgian keyboard, erase disk, xfs, swap file, no encryption: 8 minutes. `kiro-calamares-config` 26.12-20 (the first picture slides) was put on
+  the live session first; slides good in the window and full-screen.
+- **Installed:** five starts out of five reach the login screen (15-17 s), X starts at the first try, no crashes, no failed units. Wi-Fi came along by itself.
+- Known and harmless: "fsck.xfs: execute failed" once per start, from the initramfs.
+- Not tested in this round: other computers, NVIDIA, BIOS. This build is not the release ISO.
+
 ## 2026-12-23 (build 16:45) — kiro v26.12.23, **`linux-cachyos` + `linux-lts`**, two real computers + **kvm-vm**: **release check, new installer (calamares r38-10)**, **kiro-audit 0 WARN / 0 FAIL on all four**
 
 | System | Install choices | Result |

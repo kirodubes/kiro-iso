@@ -2,6 +2,16 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.26
+
+### What Changed
+- **The live session starts up to 30 s sooner without NVIDIA.** The login screen waited for an NVIDIA driver on every boot line; now only on the
+  NVIDIA lines (`ExecStartPre` instead of a target and a udev rule). Same file as KiroTux MATE, proven on an RTX 2060.
+
+### Files Modified
+- `archiso/airootfs/etc/systemd/system/display-manager.service.d/10-kiro-live-nvidia.conf`; removed: `kiro-live-nvidia-drm.target`,
+  `etc/udev/rules.d/71-kiro-live-nvidia-drm.rules`
+
 ## 2026.12.25
 
 ### What Changed

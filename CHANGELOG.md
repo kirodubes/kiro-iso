@@ -4,6 +4,12 @@
 
 ## 2026.12.30
 
+### The build stops when fonts would be missing
+
+- **What Changed:** an ISO whose font cache misses folders is never finished: no checksum, no signature. Kiro v27.01.03 and KiroTux Ohmychadwm v27.01.02 found 60 of about 1114 fonts after an install.
+- **Technical Details:** `check_font_cache` runs right after `build_iso` (from KiroTux Ohmychadwm). Tried on the real ISOs: stops on Kiro v27.01.03, passes v27.01.01 and v27.01.04.
+- **Files Modified:** `build-scripts/build-the-iso.sh`
+
 ### What Changed
 - **v27.01.04 built, release candidate** (not released yet). New since v27.01.01:
   - **The installer looks out for Windows** (`calamares` r38-17): the disk list names the systems on each disk, and "Erase disk" and "Replace a partition" ask before Windows is erased.

@@ -1132,6 +1132,29 @@ build_iso() {
     sudo mkarchiso -v -w "${buildFolder}" -o "${outFolder}" "${buildFolder}/archiso/"
 }
 
+check_font_cache() {
+    # The fonts of an ISO are only found when its font cache knows every folder in /usr/share/fonts. v27.01.02 knew 2 of
+    # 12: a fresh install found 60 of 1114 fonts, icons were words or boxes, and no update repaired it (2026-12-30;
+    # kiro-system-files' zz-kiro-font-cache.hook makes the cache right since then). Stop before the checksums, so a bad
+    # ISO never gets a .sha256 or a signature.
+    local root="$1" cache folder missing=()
+    cache="$(find "${root}/var/cache/fontconfig" -maxdepth 1 -size +64c \
+        -name "$(printf /usr/share/fonts | md5sum | cut -c1-32)-*.cache-*" 2>/dev/null | sort -V | tail -1)"
+    for folder in "${root}"/usr/share/fonts/*/; do
+        folder="${folder#"${root}"}"
+        if [[ -z "${cache}" ]] || ! grep -qaF "${folder%/}" "${cache}"; then
+            missing+=("${folder%/}")
+        fi
+    done
+    if [[ ${#missing[@]} -gt 0 ]]; then
+        log_error "The ISO's font cache does not know ${#missing[@]} font folder(s): ${missing[*]}
+Fonts and icons would be missing after an install. Do not release this ISO.
+Is kiro-system-files 26.12-40 or newer in the repo, with zz-kiro-font-cache.hook?"
+        return 1
+    fi
+    log_info "Font cache: all font folders known"
+}
+
 apply_edition_iso_name() {
     # KIB builds one edition at a time and every build would be kiro-vYY.MM.DD-x86_64.iso, so a Plasma
     # build overwrote the Budgie ISO of that day and a test VM could not tell which ISO is its own.
@@ -1294,6 +1317,7 @@ main() {
     apply_kernel
     stamp_build_date
     build_iso
+    check_font_cache "${buildFolder}/x86_64/airootfs"
     apply_edition_iso_name
     create_checksums
     remove_buildfolder "${remove_build_folder}"

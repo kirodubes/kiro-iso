@@ -10,6 +10,9 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | Version    | Kernel(s)                  | Squashfs       | Duration | ISO size | Notes                                    |
 |------------------|------------|----------------------------|----------------|----------|----------|------------------------------------------|
+| 2026-12-30 14:55 | v27.01.04 | linux-cachyos linux-lts | zstd L6 -b 1M | 19m15s | 6.3G | |
+| 2026-12-29 06:34 | v27.01.03 | linux-cachyos linux-lts | zstd L6 -b 1M | 9m21s | 6.3G | |
+| 2026-12-28 23:28 | v27.01.02 | linux-cachyos linux-lts | zstd L6 -b 1M | 8m50s | 6.3G | |
 | 2026-12-27 12:31 | v26.12.27 | linux-cachyos linux-lts | zstd L6 -b 1M | 13m34s | 6.3G | |
 | 2026-12-26 11:18 | v27.01.01 | linux-cachyos linux-lts | zstd L6 -b 1M | 12m35s | 6.3G | |
 | 2026-12-26 10:17 | v27.01.01 | linux-cachyos linux-lts | zstd L6 -b 1M | 16m46s | 6.3G | |
@@ -182,6 +185,8 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | ISO        | Target            | Duration | mkinitcpio passes | Notes                                       |
 |------------------|------------|-------------------|----------|---------------------|---------------------------------------------|
+| 2026-12-30 15:18 | v27.01.04 | QEMU | 8m57s | - | BIOS/GRUB, erase disk, xfs, no swap, English; Ohmychadwm login; PC busy; kiro-audit 146/0/0 |
+| 2026-12-30 15:06 | v27.01.04 | QEMU | 7m4s | - | UEFI/systemd-boot on the second disk next to a pretend Windows, btrfs, no swap, English; PC busy; kiro-audit 146/0/0 |
 | 2026-11-24 20:28 | v26.11.24 | Medion | 5m30s | 2 | Medion — real metal BIOS/GRUB (Calamares Tweak Tool), boot line 5 (fallback linux-lts), ext4 + hibernate swap, unencrypted, English (encryption + French missed, redo planned); kiro-audit 140/0/0 |
 | 2026-11-24 18:26 | v26.11.24 | MSI | 8m3s | 2 | MSI — real metal UEFI/systemd-boot, boot line 3 (kiro-hwd → nvidia-580xx + prime, online over Wi-Fi), xfs + hibernate swap, German; kiro-audit 139/0/0 |
 | 2026-11-24 15:56 | v26.11.24 | metal-B | 4m2s | 2 | metal-B — real metal UEFI/systemd-boot, LUKS2 + btrfs + swap file, Dutch (nl_BE, be keyboard), free entry; kiro-audit 144/0/0 |

@@ -2,6 +2,20 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.30
+
+### What Changed
+- **v27.01.04 built, release candidate** (not released yet). New since v27.01.01:
+  - **The installer looks out for Windows** (`calamares` r38-17): the disk list names the systems on each disk, and "Erase disk" and "Replace a partition" ask before Windows is erased.
+  - **Windows in Kiro's boot menu** straight after the installation (`kiro-calamares-config` 26.12-24, `kiro-system-files`).
+  - **Every font and icon from the first start** (`kiro-system-files` 26.12-40): with fontconfig 2.19 a fresh installation of the test ISO v27.01.03 found 60 of 1114 fonts.
+  - **`kiro-chroot`**: the USB stick repairs an installed system.
+  - Newer versions of our own apps; the Virtual Machine Tweak Tool is on board.
+- v27.01.02 and v27.01.03 were test ISOs and were never released.
+
+### Files Modified
+- `DISTRO_TESTING.md`, `BUILD_TIMES.md`
+
 ## 2026.12.26
 
 ### What Changed

@@ -6,6 +6,24 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-30 (build 14:55) — v27.01.04, **`linux-cachyos` + `linux-lts`**, QEMU, **UEFI and BIOS**: **release check, part 1**, **kiro-audit 146 / 0 / 0 on both**
+
+| | UEFI, next to Windows | BIOS |
+|---|---|---|
+| **Install** | English, "Erase disk" on the second disk, btrfs, no swap, systemd-boot | English, "Erase disk", xfs, no swap, GRUB |
+| **Install time** (PC busy) | 7 min 4 s | 8 min 57 s |
+| **Windows disk** (a pretend Windows) | boot files, start of `C:` and partition table identical | - |
+| **Windows in the menu** | yes | - |
+| **Fonts after the install** | 1121 | 1121 |
+| **Login** | Xfce | Ohmychadwm: every icon in the bar |
+| **Failed services** | 0 | 0 |
+| **kiro-audit** | 146 / 0 / 0 | 146 / 0 / 0 |
+
+- **The question before Windows is erased:** on the first installer start after booting, "Replace" on `C:`, while the partition list was read again and again: it asks. The same installer code
+  (calamares-next r38-16) was tried on picard with a real Windows 11, BitLocker and two equal SSDs; the later repair (r38-17) only in QEMU.
+- `amd-ucode` in the installer is 20261224-1, Arch has -2: the microcode inside is identical.
+- **Not tested with this ISO yet:** a real computer (graphics, sleep), a second language, encryption.
+
 ## 2026-12-26 — v27.01.01, **`linux-cachyos` + `linux-lts`**, three bare-metal **UEFI** computers (Yoga, picard, riker): **release check**, **kiro-audit 0 WARN / 0 FAIL on all three**
 
 These installs were done with the first v27.01.01 build. The ISO was then built once more, only to take in ArchLinux Logout 26.12-09

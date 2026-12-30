@@ -6,6 +6,23 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-30 (build 14:55) — v27.01.04, **`linux-cachyos` + `linux-lts`**, picard, **UEFI / systemd-boot**, next to a real Windows 11: **release check, part 2**, **kiro-audit 145 / 0 / 0**
+
+| | picard (Intel HD 630), Windows 11 Pro with BitLocker on the first SSD |
+|---|---|
+| **Install** | French, Belgian keyboard, "Erase disk" on the second SSD, ext4, swap with hibernate |
+| **Install time** | 3 min 19 s |
+| **The question before Windows is erased** | asked on the Windows SSD, in French; "Retour" goes back; no question on the SSD with only Linux |
+| **Windows SSD afterwards** | boot files, partition table and start of `C:` identical |
+| **Windows from the menu** | starts; BitLocker asks for its key after the change, stays on |
+| **Graphics, sound, network, fonts** | good, 1121 fonts |
+| **Sleep and hibernate** | both good, the session comes back |
+| **Failed services** | 0 |
+
+- **Found:** with systemd-boot, "Windows starts by itself" (`kiro-windows-menu --windows-first`) is stored in the computer, so it survives a new installation: the new Kiro
+  started Windows first. `--linux-first` says it worked there, but changes nothing. By hand: `sudo bootctl set-default ""`. Kiro stays in the menu, so nobody is locked out.
+- **Not tested with this ISO:** encryption, NVIDIA, a real BIOS computer.
+
 ## 2026-12-30 (build 14:55) — v27.01.04, **`linux-cachyos` + `linux-lts`**, QEMU, **UEFI and BIOS**: **release check, part 1**, **kiro-audit 146 / 0 / 0 on both**
 
 | | UEFI, next to Windows | BIOS |
@@ -22,7 +39,7 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 - **The question before Windows is erased:** on the first installer start after booting, "Replace" on `C:`, while the partition list was read again and again: it asks. The same installer code
   (calamares-next r38-16) was tried on picard with a real Windows 11, BitLocker and two equal SSDs; the later repair (r38-17) only in QEMU.
 - `amd-ucode` in the installer is 20261224-1, Arch has -2: the microcode inside is identical.
-- **Not tested with this ISO yet:** a real computer (graphics, sleep), a second language, encryption.
+- A real computer and a second language: see part 2.
 
 ## 2026-12-26 — v27.01.01, **`linux-cachyos` + `linux-lts`**, three bare-metal **UEFI** computers (Yoga, picard, riker): **release check**, **kiro-audit 0 WARN / 0 FAIL on all three**
 

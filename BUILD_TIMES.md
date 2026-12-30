@@ -185,6 +185,7 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | ISO        | Target            | Duration | mkinitcpio passes | Notes                                       |
 |------------------|------------|-------------------|----------|---------------------|---------------------------------------------|
+| 2026-12-30 17:20 | v27.01.04 | metal-B | 3m19s | - | UEFI/systemd-boot on the second SSD next to a real Windows 11 with BitLocker, ext4 + hibernate swap, French, Belgian keyboard; kiro-audit 145/0/0 |
 | 2026-12-30 15:18 | v27.01.04 | QEMU | 8m57s | - | BIOS/GRUB, erase disk, xfs, no swap, English; Ohmychadwm login; PC busy; kiro-audit 146/0/0 |
 | 2026-12-30 15:06 | v27.01.04 | QEMU | 7m4s | - | UEFI/systemd-boot on the second disk next to a pretend Windows, btrfs, no swap, English; PC busy; kiro-audit 146/0/0 |
 | 2026-11-24 20:28 | v26.11.24 | Medion | 5m30s | 2 | Medion — real metal BIOS/GRUB (Calamares Tweak Tool), boot line 5 (fallback linux-lts), ext4 + hibernate swap, unencrypted, English (encryption + French missed, redo planned); kiro-audit 140/0/0 |

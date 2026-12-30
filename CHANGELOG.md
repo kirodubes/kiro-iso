@@ -11,6 +11,7 @@
   - **Every font and icon from the first start** (`kiro-system-files` 26.12-40): with fontconfig 2.19 a fresh installation of the test ISO v27.01.03 found 60 of 1114 fonts.
   - **`kiro-chroot`**: the USB stick repairs an installed system.
   - Newer versions of our own apps; the Virtual Machine Tweak Tool is on board.
+- Tested in QEMU (UEFI and BIOS) and on a real computer next to Windows 11 with BitLocker: Windows stays untouched, sleep and hibernate work.
 - v27.01.02 and v27.01.03 were test ISOs and were never released.
 
 ### Files Modified

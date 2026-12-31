@@ -6,6 +6,30 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-31 (build 10:05) — v27.01.07, **`linux-cachyos` + `linux-lts`**, QEMU (**UEFI and BIOS**) and four computers (MSI, riker, picard **UEFI**, Medion **BIOS**): **release check**, **kiro-audit 0 WARN / 0 FAIL on all six**
+
+New since v27.01.06: kiro-hwd 26.12-04, kiro-calamares-config 26.12-26, kiro-xfce 26.12-13, ArchLinux Tweak Tool 26.12-50. Each install is a combination we did not have yet.
+
+| | QEMU, UEFI | QEMU, BIOS | MSI (Intel UHD 630 + GTX 1050 Ti) | riker (RTX 2060, three screens) | picard (Intel HD 630), Windows 11 on the first SSD | Medion (2011, HD 3000 + GT 620M) |
+|---|---|---|---|---|---|---|
+| **Boot line** | default | default | 3, auto-detect | 2, NVIDIA | 1, free driver | 1, free driver |
+| **Install** | "Replace a partition" over an older Kiro, ext4, no swap | "Erase disk", btrfs, everything encrypted, swap with hibernate, GRUB | "Replace a partition" over a Kiro, btrfs, no swap | "Erase disk", XFS, swap without hibernate, GRUB | partitions by hand: btrfs, XFS for `/home`, swap; Dutch | "Erase disk", **F2FS**, swap file, GRUB |
+| **Install time** | 21 min (PC busy) | 18 min (PC busy) | 9 min, with the driver download | 3 min 38 s | 3 min 14 s | 6 min |
+| **Start** | 6 s | 20 s | 28 s | 32 s, 16 s of it firmware | 24 s, 10 s of it firmware | 9 s |
+| **Sleep** | - | - | twice, good | with fastcompmgr and with picom, good | - | good |
+| **Hibernate** | no swap | same session back, one password | no swap | not offered, as chosen | same session back | same session back |
+| **kiro-audit** | 146 / 0 / 0 | 153 / 0 / 0 | 147 / 0 / 0 | 147 / 0 / 0 | 147 / 0 / 0 | 146 / 0 / 0 |
+
+- **"Replace a partition":** the entries and kernels of the replaced Kiro are gone from the boot menu, in QEMU and on the MSI.
+- **NVIDIA:** on the MSI the installer chose the 580xx driver by itself, `prime-run` uses the card. On the Medion `kiro-hwd` keeps the free driver, which is right for that card.
+- **Windows on picard:** partition table, boot files and start of `C:` identical, one line in Kiro's menu.
+- **Ohmychadwm on riker and the MSI:** every icon in the bar, a battery icon on the laptop, automatic lock works, all three screens come back after sleep with picom.
+- **Lock screen:** a notification that arrives while it is locked is not shown.
+- **In QEMU:** the XFCE menu shows all 13 Kiro Apps without scrolling, Claude Setup installs both parts in one go.
+- **Small faults, none new on this ISO, all on the TODO:** a swap partition made by hand gets no `resume=` (picard hibernates anyway); a keyboard without a text console version, such as English (Australia), gives US keys
+  on the text console; ArchLinux Tweak Tool offers `nvidia-prime` to cards on the free driver; one small helper stays after logging out of Ohmychadwm.
+- **Not tested:** starting Windows from the menu with this ISO, Secure Boot, the LTS kernel.
+
 ## 2026-12-31 (build 07:35) — v27.01.06, **`linux-cachyos` + `linux-lts`**, QEMU (**UEFI and BIOS**), MSI, riker and Yoga (**UEFI**): **kiro-audit 0 WARN / 0 FAIL on all three computers**
 
 New since v27.01.05: ArchLinux Tweak Tool 26.12-49, kiro-hwd 26.12-03, kiro-news 26.12-68. Nothing else differs.

@@ -6,6 +6,30 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-31 (build 07:35) — v27.01.06, **`linux-cachyos` + `linux-lts`**, QEMU (**UEFI and BIOS**), MSI, riker and Yoga (**UEFI**): **kiro-audit 0 WARN / 0 FAIL on all three computers**
+
+New since v27.01.05: ArchLinux Tweak Tool 26.12-49, kiro-hwd 26.12-03, kiro-news 26.12-68. Nothing else differs.
+
+| | QEMU, UEFI | QEMU, BIOS | MSI (Intel UHD 630 + GTX 1050 Ti Mobile) | riker (RTX 2060, three screens) |
+|---|---|---|---|---|
+| **Boot line** | default | default | 1, free driver, over Wi-Fi | 2, NVIDIA |
+| **Install** | English, "Erase disk", ext4, no swap, systemd-boot | English, "Erase disk", btrfs, swap file, GRUB | English, Belgian keyboard, "Erase disk", **F2FS**, swap file, systemd-boot | English, Belgian keyboard, "Erase disk", **encrypted (LUKS2) F2FS**, swap file, systemd-boot |
+| **Install time** | 13 min (PC busy) | 7 min 34 s | 4 min 15 s | 3 min 45 s |
+| **Swap file** | - | 8 GB, active | 8 GB, active | 8 GB, active |
+| **Hibernate** | not tested | same session back | not tested | same session back, open window included |
+| **Fonts** | all | 1121 | - | 1121 |
+| **kiro-audit** | 145 PASS | 147 PASS | 145 / 0 / 0, with the NVIDIA driver 146 / 0 / 0 | 149 / 0 / 0 |
+
+- **QEMU:** the only failed service was the one of the test kit that does the automatic installation, it is not on the ISO.
+- **Fault found on the MSI:** "Install the NVIDIA driver" in ArchLinux Tweak Tool updated the system and then installed no driver, because `libxnvctrl` on the ISO conflicts with the 580xx driver of
+  older cards (about GTX 700 to 1000). Repaired in **kiro-hwd 26.12-04**, not on this ISO. With it the button installed 580.196.11, and `prime-run` uses the NVIDIA card after a restart.
+- **Repair from the stick, on riker:** boot loader, both kernels and all boot entries removed from the encrypted system, then Kiro Chroot from the live session, choice 1. It found and unlocked the disk, put
+  everything back and updated 22 packages in 6 minutes; the PC started from its own disk again.
+- **Yoga (Intel HD 620 + AMD Radeon R5 M330), "Replace a partition" twice**, with the installer parts of kiro-calamares-config-next `bd5c15d` in the live session: btrfs over NixOS (9 min), then XFS over
+  that Kiro (9 min). The second one removed the 2 boot entries and the kernels of the replaced Kiro, the 6 NixOS entries stayed. Starts in 17 s, both graphics chips work, hibernate brings the same
+  session back, kiro-audit 146 / 0 / 0. **The ISO itself does not have this repair:** there the dead entries stay in the menu.
+- **Small new things, in QEMU:** Super + X twice opens one menu, Super + Ctrl + Shift + V opens Virtual Machine Tweak Tool, `kiro-audit` speaks Dutch.
+
 ## 2026-12-31 (build 06:17) — v27.01.05, **`linux-cachyos` + `linux-lts`**, QEMU (**UEFI and BIOS**) and picard (**UEFI**, next to a real Windows 11): **kiro-audit 0 WARN / 0 FAIL on all three**
 
 New since v27.01.04: calamares r38-18 and kiro-calamares-config 26.12-25 (F2FS, "Windows first" is forgotten), kiro-system-files 26.12-43, ArchLinux Tweak Tool 26.12-47. Same package set.

@@ -28,6 +28,8 @@ New since v27.01.05: ArchLinux Tweak Tool 26.12-49, kiro-hwd 26.12-03, kiro-news
 - **Yoga (Intel HD 620 + AMD Radeon R5 M330), "Replace a partition" twice**, with the installer parts of kiro-calamares-config-next `bd5c15d` in the live session: btrfs over NixOS (9 min), then XFS over
   that Kiro (9 min). The second one removed the 2 boot entries and the kernels of the replaced Kiro, the 6 NixOS entries stayed. Starts in 17 s, both graphics chips work, hibernate brings the same
   session back, kiro-audit 146 / 0 / 0. **The ISO itself does not have this repair:** there the dead entries stay in the menu.
+- **mmc (Intel NUC5i7RYB, Iris 6100, SATA SSD, UEFI):** Dutch (Belgium), Belgian keyboard, "Erase disk", ext4, swap partition with hibernate (8.8 GB), systemd-boot. Installed in about 5 minutes, no installer
+  errors, no failed services, hibernate brings the same session back (woken over the network). VLC decodes H.264 on the graphics chip, Bluetooth headphones connect with AAC. **kiro-audit not run there.**
 - **Small new things, in QEMU:** Super + X twice opens one menu, Super + Ctrl + Shift + V opens Virtual Machine Tweak Tool, `kiro-audit` speaks Dutch.
 
 ## 2026-12-31 (build 06:17) — v27.01.05, **`linux-cachyos` + `linux-lts`**, QEMU (**UEFI and BIOS**) and picard (**UEFI**, next to a real Windows 11): **kiro-audit 0 WARN / 0 FAIL on all three**

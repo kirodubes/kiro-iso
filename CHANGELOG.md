@@ -5,6 +5,12 @@
 ## 2026.12.31
 
 ### What Changed
+- **v27.01.07 built, release candidate** (replaces v27.01.06, which was never released). New since v27.01.05:
+  - **"Replace a partition" leaves no dead lines in the boot menu**, and removes the kernels of the replaced system (`kiro-calamares-config` 26.12-26).
+  - **"Install the NVIDIA driver" works for older cards too**, about GTX 700 to 1000 (`kiro-hwd` 26.12-04). With systemd-boot, `kiro-hwd` and ArchLinux Tweak Tool renew the boot image the PC starts from.
+  - **Bigger XFCE menu:** all 13 Kiro Apps in one view (`kiro-xfce` 26.12-13).
+  - **ArchLinux Tweak Tool 26.12-50:** finds a missing NVIDIA driver on laptops with two graphics chips; the Kernels page shows the default boot entry.
+- **v27.01.06 built and tested** in QEMU and on five computers; the fault it showed (the NVIDIA button) is repaired in v27.01.07.
 - **v27.01.05 built and tested** (not released). New since v27.01.04:
   - **F2FS is offered again in the installer**, with a swap file and hibernation that work (`calamares` r38-18, `kiro-calamares-config` 26.12-25).
   - **Kiro starts first after a new installation**, also when "Windows first" was chosen in an earlier one (systemd-boot).

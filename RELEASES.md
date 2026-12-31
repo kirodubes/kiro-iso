@@ -1,8 +1,27 @@
 # Kiro ISO — releases, what changed and why
 
-Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v27.01.01** is the current release: January's ISO, out early (there is no August build — July and August are the holiday period).
+Each release entry answers the same three things: why it was worth a new ISO, what functionality it added, and the package moves behind it. Newest first. From **2026/07/01** Kiro switches to **one official ISO per month**; the v26.07.01 ISO was the first, and **v27.01.07** is the current release: January's ISO, out early (there is no August build — July and August are the holiday period).
 
-## v27.01.01 — December 26 (current)
+## v27.01.07 — December 31 (current)
+**Why a new ISO:** Kiro and Windows live together better on one computer, the USB stick can now repair a Kiro that no longer starts, and F2FS is back.
+**Current users: nothing to do, keep rolling.**
+- **Next to Windows:** the installer shows which disk has Windows on it, and asks before it erases it. Windows is in Kiro's boot menu straight after the installation, and Kiro starts first. Tested next to a real Windows 11 with BitLocker.
+- **Your Kiro no longer starts?** Start from the USB stick and open Kiro Chroot. It finds your system, also on an encrypted disk, and puts the kernels and the boot loader back. It can also restore the NVIDIA driver or Kiro's desktop settings.
+- **F2FS is back in the installer,** a file system made for SSDs and memory cards. The swap file and hibernation work on it now.
+- **"Replace a partition" leaves a clean boot menu:** the entries of the system you replaced are gone too. Your other systems stay in it.
+- **NVIDIA on laptops with two graphics chips:** ArchLinux Tweak Tool tells you when the driver is missing, and installs the one that fits your card, older cards included.
+- **Virtual Machine Tweak Tool is on board:** it sets up QEMU or VirtualBox in one go, so you can try another system without touching your own. Super + Ctrl + Shift + V opens it.
+- **A bigger XFCE menu:** all Kiro Apps in one view, with descriptions you can read.
+- **A private lock screen:** notifications no longer show your messages on top of it.
+- **Claude Setup** in Kiro Assistant: Claude Desktop and support for Office and PDF files in one go.
+- **Gaming Tweak Tool:** Cemu for Wii U games and Azahar for Nintendo 3DS games.
+- **Ohmychadwm:** a battery icon on laptops, automatic locking works, and the screen comes back after sleep on NVIDIA with picom.
+- **A health check in plain words:** `kiro-audit` explains what it checks and ends with what to do, in your own language.
+- **Small repairs:** "Regenerate initramfs" in ArchLinux Tweak Tool renews the image your computer really starts from, its Repair page is faster, and pressing Super + X twice opens one menu, not two.
+- **Bash and Zsh:** Kiro's aliases now come with the normal update.
+- **Packages:** + `virtual-machine-tweak-tool`
+
+## v27.01.01 — December 26
 **Why a new ISO:** some laptops with two graphics chips got a black screen instead of a desktop. This ISO fixes that. The installer also shows you what you are getting now.
 - **No more black screen on laptops with two graphics chips.** The new X.Org crashes when the second chip has no screen connected to it. Kiro sees that at start-up and avoids it, on the live ISO and after install.
 - **Discover Kiro:** a new icon on the live desktop, and a button in the installer, show in pictures what is on board, and the KiroTux editions too.

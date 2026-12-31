@@ -26,7 +26,8 @@ New since v27.01.04: calamares r38-18 and kiro-calamares-config 26.12-25 (F2FS, 
 - **"Windows first" from an earlier installation:** set on picard before the install, gone after it. Kiro starts by itself, Windows is in the menu.
 - **Windows SSD afterwards:** boot files, partition table and start of `C:` identical.
 - **Wake-up from hibernate on picard:** the kernel reports a timeout of the onboard sound chip (ALC1220); sound still plays on it.
-- **Not tested with this ISO:** starting Windows from the menu, NVIDIA, encryption, a real BIOS computer, "Replace a partition" with F2FS.
+- **"Replace a partition" with F2FS:** good on Kiro-next v26.12.31 in QEMU, which has the same installer code (`kiro-audit` 146 / 0 / 0).
+- **Not tested with this ISO:** starting Windows from the menu, NVIDIA, encryption, a real BIOS computer.
 
 ## 2026-12-30 (build 14:55) — v27.01.04, **`linux-cachyos` + `linux-lts`**, picard, **UEFI / systemd-boot**, next to a real Windows 11: **release check, part 2**, **kiro-audit 145 / 0 / 0**
 

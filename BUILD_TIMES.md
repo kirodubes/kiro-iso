@@ -10,6 +10,7 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | Version    | Kernel(s)                  | Squashfs       | Duration | ISO size | Notes                                    |
 |------------------|------------|----------------------------|----------------|----------|----------|------------------------------------------|
+| 2026-12-31 06:17 | v27.01.05 | linux-cachyos linux-lts | zstd L6 -b 1M | 20m22s | 6.3G | |
 | 2026-12-30 14:55 | v27.01.04 | linux-cachyos linux-lts | zstd L6 -b 1M | 19m15s | 6.3G | |
 | 2026-12-29 06:34 | v27.01.03 | linux-cachyos linux-lts | zstd L6 -b 1M | 9m21s | 6.3G | |
 | 2026-12-28 23:28 | v27.01.02 | linux-cachyos linux-lts | zstd L6 -b 1M | 8m50s | 6.3G | |
@@ -185,6 +186,9 @@ Useful for spotting cost regressions when changing squashfs compression, kernel 
 
 | When             | ISO        | Target            | Duration | mkinitcpio passes | Notes                                       |
 |------------------|------------|-------------------|----------|---------------------|---------------------------------------------|
+| 2026-12-31 06:42 | v27.01.05 | metal-B | 3m15s | - | UEFI/systemd-boot on the second SSD next to a real Windows 11, F2FS + swap file, German, Belgian keyboard; hibernate good; kiro-audit 146/0/0 |
+| 2026-12-31 06:42 | v27.01.05 | QEMU | 20m40s | - | BIOS/GRUB, erase disk, F2FS + swap file, English; hibernate good; PC busy (4 VMs); kiro-audit 147/0/0 |
+| 2026-12-31 06:42 | v27.01.05 | QEMU | 20m47s | - | UEFI/systemd-boot, install alongside another Linux, ext4, no swap, English; PC busy (4 VMs); kiro-audit 146/0/0 |
 | 2026-12-30 17:20 | v27.01.04 | metal-B | 3m19s | - | UEFI/systemd-boot on the second SSD next to a real Windows 11 with BitLocker, ext4 + hibernate swap, French, Belgian keyboard; kiro-audit 145/0/0 |
 | 2026-12-30 15:18 | v27.01.04 | QEMU | 8m57s | - | BIOS/GRUB, erase disk, xfs, no swap, English; Ohmychadwm login; PC busy; kiro-audit 146/0/0 |
 | 2026-12-30 15:06 | v27.01.04 | QEMU | 7m4s | - | UEFI/systemd-boot on the second disk next to a pretend Windows, btrfs, no swap, English; PC busy; kiro-audit 146/0/0 |

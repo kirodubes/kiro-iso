@@ -2,6 +2,18 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2026.12.31
+
+### What Changed
+- **v27.01.05 built and tested** (not released). New since v27.01.04:
+  - **F2FS is offered again in the installer**, with a swap file and hibernation that work (`calamares` r38-18, `kiro-calamares-config` 26.12-25).
+  - **Kiro starts first after a new installation**, also when "Windows first" was chosen in an earlier one (systemd-boot).
+  - **ArchLinux Tweak Tool 26.12-47** and `kiro-system-files` 26.12-43: `kiro-audit` checks the fonts and explains itself, `kiro-windows-menu --linux-first` works after a new installation.
+- Tested in QEMU (UEFI and BIOS) and on a real computer next to Windows 11: `DISTRO_TESTING.md`.
+
+### Files Modified
+- `DISTRO_TESTING.md`, `BUILD_TIMES.md`
+
 ## 2026.12.30
 
 ### The build stops when fonts would be missing

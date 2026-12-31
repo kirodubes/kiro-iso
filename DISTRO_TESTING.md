@@ -6,6 +6,28 @@ Results of boot and install testing for kiro-iso builds. Newest first.
 
 ---
 
+## 2026-12-31 (build 06:17) — v27.01.05, **`linux-cachyos` + `linux-lts`**, QEMU (**UEFI and BIOS**) and picard (**UEFI**, next to a real Windows 11): **kiro-audit 0 WARN / 0 FAIL on all three**
+
+New since v27.01.04: calamares r38-18 and kiro-calamares-config 26.12-25 (F2FS, "Windows first" is forgotten), kiro-system-files 26.12-43, ArchLinux Tweak Tool 26.12-47. Same package set.
+
+| | QEMU, UEFI | QEMU, BIOS | picard (Intel HD 630), Windows 11 on the first SSD |
+|---|---|---|---|
+| **Install** | English, "Install alongside" an existing Linux, ext4, no swap, systemd-boot | English, "Erase disk", **F2FS**, swap file, GRUB | German, Belgian keyboard, "Erase disk" on the second SSD, **F2FS**, swap file, systemd-boot |
+| **Install time** | 20 min 47 s (PC busy, 4 VMs) | 20 min 40 s (PC busy, 4 VMs) | 3 min 15 s |
+| **First start** | 7 s | 6 s | 23 s, 10 s of it firmware |
+| **Swap file** | - | 8 GB, active, pinned | 8 GB, active, pinned |
+| **Hibernate** | not tested | same session back | same session back, open terminal included |
+| **Fonts** | 1121 | 1121 | 1121 |
+| **Login** | Xfce | Xfce | Xfce and Ohmychadwm, every icon in the bar |
+| **Failed services** | 0 | 0 | 0 |
+| **kiro-audit** | 146 / 0 / 0 | 147 / 0 / 0 | 146 / 0 / 0 |
+
+- **"Install alongside":** the old Linux partition went from 58 to 29 GB, a 300 MB file on it is unchanged. This choice has no list of file systems, it always makes ext4.
+- **"Windows first" from an earlier installation:** set on picard before the install, gone after it. Kiro starts by itself, Windows is in the menu.
+- **Windows SSD afterwards:** boot files, partition table and start of `C:` identical.
+- **Wake-up from hibernate on picard:** the kernel reports a timeout of the onboard sound chip (ALC1220); sound still plays on it.
+- **Not tested with this ISO:** starting Windows from the menu, NVIDIA, encryption, a real BIOS computer, "Replace a partition" with F2FS.
+
 ## 2026-12-30 (build 14:55) — v27.01.04, **`linux-cachyos` + `linux-lts`**, picard, **UEFI / systemd-boot**, next to a real Windows 11: **release check, part 2**, **kiro-audit 145 / 0 / 0**
 
 | | picard (Intel HD 630), Windows 11 Pro with BitLocker on the first SSD |

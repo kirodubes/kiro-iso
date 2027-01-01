@@ -2,6 +2,15 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2027.01.01
+
+### What Changed
+- **Kiro Lean is on the ISO** (`kiro-lean`): makes an installed Kiro lean with one click (60 apps, 5.0 GB), or lets you choose which apps
+  and kernels stay, saves that choice for the next installation, and puts apps back.
+
+### Files Modified
+- `archiso/packages.x86_64`
+
 ## 2026.12.31
 
 ### What Changed

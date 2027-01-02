@@ -2,6 +2,23 @@
 
 > Complete history of the KIRO ISO project — newest first. Each entry explains not just what changed, but why it was done and what benefit it brings. Daily rebuilds (version bump + mirrorlist refresh only) are grouped into a single line.
 
+## 2027.01.02
+
+### What Changed
+- **Stop really stops the build.** After Stop in Kiro ISO Builder during the package download, pacman went on downloading and writing in the
+  build folder as root, while the app said "Build stopped" and offered to remove that folder. Stop, Ctrl+C and the clean-up before a
+  new build now end what is left of the old build first, and then unmount.
+
+### Technical Details
+- pacstrap starts pacman with `unshare --fork --pid`; in its own PID namespace it survived the SIGTERM. `unmount-build.sh clean` now sends SIGTERM and, after
+  3 seconds, SIGKILL to the root processes that mkarchiso starts (pacman, mksquashfs, xorriso, ...) and only when the work dir is in their command line.
+- `unmount-build.sh check` reports such processes too, so the builder's Pre-flight page sees them.
+- `build-the-iso.sh` calls `unmount-build.sh` instead of its own copy of the unmount loop.
+- Tested in a VM: Stop in the app, Ctrl+C in a terminal, a running mksquashfs with a mount; other root programs stay alive.
+
+### Files Modified
+- `build-scripts/unmount-build.sh`, `build-scripts/build-the-iso.sh`
+
 ## 2027.01.01
 
 ### What Changed

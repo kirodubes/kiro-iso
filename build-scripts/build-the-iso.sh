@@ -365,17 +365,16 @@ clean_cache() {
 
 unmount_stale_build_mounts() {
     # An interrupted mkarchiso leaves bind-mounts (dev/proc/sys/run/tmp/pts/shm/
-    # efivars) under the work dir. They block 'rm -rf', break the next build, and
-    # clutter the file manager. Lazily unmount anything still mounted under
-    # buildFolder — deepest path first — so the folder can be removed cleanly.
+    # efivars) under the work dir, and pacstrap's pacman goes on as root in its own
+    # PID namespace. Both block 'rm -rf' and break the next build. unmount-build.sh
+    # stops and unmounts them; sudo only when its read-only check finds something.
     [[ -d "${buildFolder}" ]] || return 0
-    local target
-    while read -r target; do
-        [[ -n "${target}" ]] || continue
-        log_warn "Unmounting stale build mount: ${target}"
-        sudo umount -R -l "${target}" 2>/dev/null || sudo umount -l "${target}" 2>/dev/null || true
-    done < <(findmnt -rno TARGET 2>/dev/null \
-        | awk -v b="${buildFolder}" 'index($0, b"/") == 1 || $0 == b' | sort -r)
+    local leftovers
+    if ! leftovers="$(bash "${SCRIPT_DIR}/unmount-build.sh" check)"; then
+        log_warn "Cleaning up what an interrupted build left behind:
+${leftovers}"
+        sudo bash "${SCRIPT_DIR}/unmount-build.sh" clean || true
+    fi
 }
 
 cleanup_on_interrupt() {
@@ -383,7 +382,7 @@ cleanup_on_interrupt() {
     # which can wedge the host. Unmount them before exiting so an interrupted
     # build never leaves the system in a broken state.
     echo
-    log_warn "Interrupted — unmounting stale build mounts before exit."
+    log_warn "Interrupted — stopping what still runs and unmounting before exit."
     unmount_stale_build_mounts
 }
 # EXIT catches every exit path — signal, `set -e` failure, or normal end — and

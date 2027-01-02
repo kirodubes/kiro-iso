@@ -12,15 +12,20 @@ set -euo pipefail
 #   bind-mounts (dev/proc/sys/run/tmp/pts/shm/efivars) live under the
 #   work dir when a build is stopped or crashes; stacked broken mounts
 #   block the next build, jam the file manager, and can freeze the box.
-#   This unmounts everything still mounted under the work dir.
+#   This stops what the build left running (pacman, mksquashfs) and
+#   unmounts everything still mounted under the work dir.
 #
-#     unmount-build.sh check   list stale mounts (read-only, no root);
+#     unmount-build.sh check   list leftover build processes and stale
+#                              mounts (read-only, no root);
 #                              exit 0 = none, 1 = some.
-#     unmount-build.sh clean   lazily unmount them deepest-first. Run as
-#                              root (the GUI calls it via pkexec).
+#     unmount-build.sh clean   stop those processes, then lazily unmount
+#                              deepest-first. Run as root (the GUI calls
+#                              it via pkexec).
 #
 #   Why: the GUI's Stop button only SIGTERMs the build — the mounts it
-#   leaves behind were what wedged the system. build-the-iso.sh derives
+#   leaves behind were what wedged the system, and pacstrap's pacman runs
+#   in its own PID namespace, so it went on as root after a Stop.
+#   build-the-iso.sh calls this script, and derives
 #   the work dir the same way; this helper reuses that derivation so the
 #   CLI, the GUI Stop handler, and the pre-flight check all agree on what
 #   to clean.
@@ -63,18 +68,53 @@ list_stale_mounts() {
         | awk -v b="${buildFolder}" 'index($0, b"/") == 1 || $0 == b' | sort -r
 }
 
+# Root processes of an interrupted build, as "PID name". Only the tools mkarchiso
+# starts, and only with the work dir in their command line: a root shell or editor
+# that has a file of the work dir open is not ours to kill.
+list_build_processes() {
+    local pid name args
+    while read -r pid name; do
+        case "${name}" in
+            mkarchiso|pacstrap|unshare|pacman|mksquashfs|mkfs.erofs|xorriso) ;;
+            *) continue ;;
+        esac
+        # The space at the end also makes a work dir that is the last argument match.
+        args="$(tr '\0' ' ' 2>/dev/null <"/proc/${pid}/cmdline" || true) "
+        if [[ "${args}" == *"${buildFolder}/"* || "${args}" == *"${buildFolder} "* ]]; then
+            echo "${pid} ${name}"
+        fi
+    done < <(ps -U root -o pid=,comm=)
+}
+
+stop_build_processes() {
+    local signal pid name _try
+    for signal in TERM KILL; do
+        while read -r pid name; do
+            [[ -n "${pid}" ]] || continue
+            echo "Stopping leftover build process: ${name} (${pid}, SIG${signal})"
+            kill "-${signal}" "${pid}" 2>/dev/null || true
+        done < <(list_build_processes)
+        for _try in {1..10}; do
+            [[ -n "$(list_build_processes)" ]] || return 0
+            sleep 0.3
+        done
+    done
+}
+
 mode="${1:-clean}"
 case "${mode}" in
     check)
-        mounts="$(list_stale_mounts)"
-        [[ -n "${mounts}" ]] && echo "${mounts}"
-        [[ -z "${mounts}" ]]   # exit 0 when clean, 1 when mounts remain
+        leftovers="$(list_build_processes; list_stale_mounts)"
+        [[ -n "${leftovers}" ]] && echo "${leftovers}"
+        [[ -z "${leftovers}" ]]   # exit 0 when clean, 1 when something remains
         ;;
     clean)
         if [[ ${EUID} -ne 0 ]]; then
             echo "unmount-build.sh clean must run as root (use sudo or pkexec)" >&2
             exit 1
         fi
+        # Before the unmounts: a pacman that still runs would go on writing in the work dir.
+        stop_build_processes
         while read -r target; do
             [[ -n "${target}" ]] || continue
             echo "Unmounting stale build mount: ${target}"
@@ -82,9 +122,9 @@ case "${mode}" in
         done < <(list_stale_mounts)
         # Verify rather than trust: re-list and fail loudly if anything survived,
         # so a partial/blocked cleanup can never masquerade as success.
-        remaining="$(list_stale_mounts)"
+        remaining="$(list_build_processes; list_stale_mounts)"
         if [[ -n "${remaining}" ]]; then
-            echo "ERROR: mounts still present after cleanup:" >&2
+            echo "ERROR: processes or mounts still present after cleanup:" >&2
             echo "${remaining}" >&2
             exit 1
         fi
